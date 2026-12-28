@@ -1,0 +1,7 @@
+# Local Windows helper scripts & editor settings
+server.ps1
+server-https.ps1
+Start-Website.bat
+.vscode/
+.DS_Store
+Thumbs.db

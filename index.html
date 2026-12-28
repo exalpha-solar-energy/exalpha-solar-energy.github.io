@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" content="Exalpha Pvt Ltd — Trusted Solar Energy EPC, Rooftop & Commercial Solar Installations, and Solar PV O&M Services." />
+  <title>Exalpha Pvt Ltd | Clean Solar Energy Solutions</title>
+  <link rel="icon" type="image/png" href="assets/exalpha-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Automatically redirect HTTP to HTTPS on live domains
+    if (
+      window.location.protocol === "http:" &&
+      window.location.hostname !== "localhost" &&
+      window.location.hostname !== "127.0.0.1"
+    ) {
+      window.location.replace(
+        "https://" + window.location.host + window.location.pathname + window.location.search + window.location.hash
+      );
+    }
+  </script>
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="header" id="header">
+    <div class="container nav-container">
+      <a href="#home" class="logo" aria-label="Exalpha Pvt Ltd Home">
+        <img src="assets/exalpha-logo.png" alt="Exalpha Pvt Ltd Logo" class="brand-logo" />
+        <span class="logo-text">Exalpha <span>Pvt Ltd</span></span>
+      </a>
+
+      <nav class="nav" id="navMenu" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#leadership" class="nav-link">Leadership</a></li>
+          <li><a href="#services" class="nav-link">Solutions</a></li>
+          <li><a href="#maintenance" class="nav-link">Maintenance</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Dark/Light Mode">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <a href="tel:+919473604149" class="btn btn-primary btn-sm nav-cta">Call +91 94736 04149</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Clean, Reliable &amp; Cost-Saving Solar Power
+          </div>
+          <h1 class="hero-title">
+            Powering a Greener Future with <span class="gradient-text">Solar Energy</span>
+          </h1>
+          <p class="hero-subtitle">
+            Exalpha Pvt Ltd delivers high-efficiency rooftop, commercial, and industrial solar PV installations backed by precision engineering, seamless commissioning, and dependable O&amp;M support.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Get Free Solar Quote</a>
+            <a href="#services" class="btn btn-outline">Explore Solutions</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong class="stat-number" data-target="150">0</strong><span class="stat-plus">+</span>
+              <span class="stat-label">Solar Installations</span>
+            </div>
+            <div class="stat-item">
+              <strong class="stat-number" data-target="25">0</strong><span class="stat-plus"> MW</span>
+              <span class="stat-label">Capacity Commissioned</span>
+            </div>
+            <div class="stat-item">
+              <strong class="stat-number" data-target="80">0</strong><span class="stat-plus">%</span>
+              <span class="stat-label">Avg. Bill Savings</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="dashboard-card">
+            <div class="dashboard-header">
+              <div class="window-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="dashboard-title">Solar Plant Telemetry</span>
+              <span class="status-pill">Generating</span>
+            </div>
+            <div class="dashboard-metrics">
+              <div class="metric-box">
+                <span class="metric-label">Performance Ratio (PR)</span>
+                <strong class="metric-value">84.6%</strong>
+                <div class="progress-bar"><div class="progress-fill" style="width: 85%"></div></div>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Plant Availability</span>
+                <strong class="metric-value">99.8%</strong>
+                <div class="progress-bar"><div class="progress-fill accent" style="width: 98%"></div></div>
+              </div>
+            </div>
+            <div class="chart-mock">
+              <div class="bar" style="height: 44%"><span>9 AM</span></div>
+              <div class="bar" style="height: 76%"><span>11 AM</span></div>
+              <div class="bar active" style="height: 95%"><span>1 PM</span></div>
+              <div class="bar" style="height: 68%"><span>3 PM</span></div>
+              <div class="bar" style="height: 36%"><span>5 PM</span></div>
+            </div>
+            <div class="floating-chip">
+              <span class="chip-icon">☀</span>
+              <div>
+                <strong>25-Year Output Warranty</strong>
+                <small>Tier-1 Panels • MNRE-Aligned Standards</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section section-alt" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">About Exalpha Pvt Ltd</span>
+          <h2 class="section-title">Engineering Reliable Solar Energy for Homes &amp; Industries</h2>
+          <p class="section-desc">
+            At Exalpha Pvt Ltd, we make switching to clean energy effortless. From site survey and shadow analysis to grid synchronization and preventive O&amp;M, our engineers maximize every kilowatt of sunlight.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5" />
+                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+              </svg>
+            </div>
+            <h3>High-Yield System Design</h3>
+            <p>Precision tilt, shading analysis, and Tier-1 mono-PERC / TOPCon modules engineered for maximum daily generation.</p>
+          </div>
+
+          <div class="about-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3>Safety &amp; Grid Compliance</h3>
+            <p>Strict AC/DC protection, earthing, lightning arresters, and complete DISCOM net-metering documentation.</p>
+          </div>
+
+          <div class="about-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg>
+            </div>
+            <h3>Proactive O&amp;M Support</h3>
+            <p>Dedicated remote inverter monitoring, scheduled module cleaning, and rapid on-site electrical troubleshooting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section class="leadership section" id="leadership">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Leadership</span>
+          <h2 class="section-title">Meet Our Co-Founder &amp; CEO</h2>
+        </div>
+
+        <div class="leadership-card">
+          <div class="ceo-photo-wrap">
+            <img src="assets/ceo-rishikant-yadav.jpg" alt="Rishikant Yadav, Co-Founder &amp; CEO of Exalpha Pvt Ltd" class="ceo-photo" />
+          </div>
+          <div class="ceo-content">
+            <span class="ceo-role">Co-Founder &amp; CEO • Exalpha Pvt Ltd</span>
+            <h3 class="ceo-name">Rishikant Yadav</h3>
+            <p class="ceo-quote">
+              &ldquo;Our vision at Exalpha Pvt Ltd is to make clean, high-performance solar energy accessible and worry-free for every home, business, and industry—combining strong field engineering with honest, long-term service.&rdquo;
+            </p>
+            <div class="ceo-actions">
+              <a href="tel:+919473604149" class="btn btn-primary btn-sm">Call +91 94736 04149</a>
+              <a href="mailto:exalpha9473@gmail.com" class="btn btn-outline btn-sm">exalpha9473@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Our Solar Solutions</span>
+          <h2 class="section-title">End-to-End Solar EPC &amp; Maintenance</h2>
+          <p class="section-desc">
+            Customized solar systems built to lower electricity bills, cut carbon emissions, and deliver fast ROI.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">01</div>
+            <h3>Residential Rooftop Solar</h3>
+            <p>Grid-tied and hybrid rooftop systems (3 kW – 15 kW) tailored for homes with full net-metering and subsidy support.</p>
+            <ul class="service-points">
+              <li>Up to 80% electricity bill reduction</li>
+              <li>Clean, weather-proof mounting</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">02</div>
+            <h3>Commercial &amp; Industrial Solar</h3>
+            <p>High-capacity solar plants (25 kW – 5 MW+) for factories, cold storages, hospitals, schools, and warehouses.</p>
+            <ul class="service-points">
+              <li>Fast 3–4 year payback period</li>
+              <li>Accelerated depreciation benefits</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">03</div>
+            <h3>Solar PV O&amp;M Services</h3>
+            <p>Preventive and corrective maintenance to keep your plant performing at peak PR year after year.</p>
+            <ul class="service-points">
+              <li>SCADA / portal fault diagnostics</li>
+              <li>String health &amp; inverter servicing</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">04</div>
+            <h3>Hybrid &amp; Battery Storage</h3>
+            <p>Uninterrupted clean power with lithium-ion battery storage systems ideal for areas with frequent grid outages.</p>
+            <ul class="service-points">
+              <li>Seamless backup switchover</li>
+              <li>Smart load prioritization</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">05</div>
+            <h3>Ground-Mounted Solar Plants</h3>
+            <p>Turnkey utility and captive ground-mounted solar EPC from civil foundation to HT/LT grid synchronization.</p>
+            <ul class="service-points">
+              <li>Structural &amp; electrical engineering</li>
+              <li>End-to-end CEIG &amp; DISCOM approvals</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">06</div>
+            <h3>Energy Audits &amp; Upgrades</h3>
+            <p>Revamp underperforming solar plants with inverter retrofits, re-stringing, and real-time monitoring integration.</p>
+            <ul class="service-points">
+              <li>IV-curve &amp; thermal inspection</li>
+              <li>Generation recovery plans</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solar O&M Maintenance Service Sheet Portal -->
+    <section class="maintenance section section-alt" id="maintenance">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">O&amp;M Maintenance Portal</span>
+          <h2 class="section-title">Solar Plant Service &amp; Maintenance Sheet</h2>
+          <p class="section-desc">
+            Digital field service sheet for Exalpha Pvt Ltd O&amp;M teams—select Task Type &amp; Fault Type to load dynamic checklists, save site logs, export CSV, or print a client report.
+          </p>
+        </div>
+
+        <div class="service-sheet-card" id="serviceSheetCard">
+          <div class="sheet-topbar">
+            <div>
+              <h3>Exalpha Solar O&amp;M Service Sheet</h3>
+              <p>Dynamic Preventive, Corrective, Rework &amp; Quality Audit Portal</p>
+            </div>
+            <div class="sheet-top-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="btnNewTicket">+ New Ticket</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnExportCsv">Export CSV</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnPrintSheet">Print / PDF</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnCopySummary">Copy Summary</button>
+            </div>
+          </div>
+
+          <form id="maintenanceForm" novalidate>
+            <!-- Section A: General Details -->
+            <div class="sheet-block">
+              <div class="sheet-block-title"><span class="block-badge">A</span> General Details</div>
+              <div class="sheet-grid-3">
+                <div class="form-group">
+                  <label for="msTicketId">Ticket ID *</label>
+                  <input type="text" id="msTicketId" required placeholder="e.g., EXA-2026-001" />
+                </div>
+                <div class="form-group">
+                  <label for="msSiteName">Site Name *</label>
+                  <input type="text" id="msSiteName" required placeholder="Enter solar plant / site name" />
+                </div>
+                <div class="form-group">
+                  <label for="msCapacity">Total DC Capacity (kWp)</label>
+                  <input type="number" step="0.01" id="msCapacity" placeholder="e.g., 100" />
+                </div>
+                <div class="form-group">
+                  <label for="msInverters">No. of Inverters</label>
+                  <input type="number" id="msInverters" min="0" placeholder="e.g., 2" />
+                </div>
+                <div class="form-group">
+                  <label for="msModules">No. of Modules</label>
+                  <input type="number" id="msModules" min="0" placeholder="e.g., 180" />
+                </div>
+                <div class="form-group">
+                  <label for="msTechnician">Site Technician / Engineer *</label>
+                  <input type="text" id="msTechnician" required placeholder="e.g., Rishikant Yadav" />
+                </div>
+                <div class="form-group">
+                  <label for="msDateTime">Date / Time *</label>
+                  <input type="datetime-local" id="msDateTime" required />
+                </div>
+                <div class="form-group">
+                  <label for="msTaskType">Task Type *</label>
+                  <select id="msTaskType" required>
+                    <option value="Corrective Maintenance">Corrective Maintenance</option>
+                    <option value="Preventive Maintenance">Preventive Maintenance</option>
+                    <option value="Rework">Rework</option>
+                    <option value="Quality Check">Quality Check</option>
+                    <option value="DISCOM Issue">DISCOM Issue</option>
+                    <option value="Pre-Monsoon Activity">Pre-Monsoon Activity</option>
+                    <option value="Generation Issue">Generation Issue</option>
+                    <option value="Site Visit">Site Visit</option>
+                  </select>
+                </div>
+                <div class="form-group" id="faultTypeWrapper">
+                  <label for="msFaultType">Fault Type *</label>
+                  <select id="msFaultType"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section B: Dynamic Checklist / Fault Items -->
+            <div class="sheet-block">
+              <div class="sheet-block-header">
+                <div class="sheet-block-title">
+                  <span class="block-badge">B</span>
+                  <span id="dynamicChecklistTitle">Fault Items: DCDB</span>
+                </div>
+                <span class="checklist-count" id="checklistCount">0 items</span>
+              </div>
+              <div class="checklist-table-wrap">
+                <table class="checklist-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 56px;">SN</th>
+                      <th>Check Point / Fault Item</th>
+                      <th style="width: 110px;" id="colRiskHeader" class="hidden">Risk</th>
+                      <th style="width: 160px;">Status</th>
+                      <th>Observation / Remarks</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dynamicChecklistBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Overall Remarks & Submit -->
+            <div class="sheet-footer-row">
+              <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                <label for="msRemarks">Action Taken / Overall Site Remarks</label>
+                <textarea id="msRemarks" rows="2" placeholder="Add work summary, spare parts used, or pending follow-up..."></textarea>
+              </div>
+              <div class="sheet-submit-box">
+                <button type="submit" class="btn btn-primary">Save Service Sheet</button>
+              </div>
+            </div>
+            <p class="form-feedback" id="maintenanceFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <!-- Saved Maintenance Logs -->
+        <div class="saved-logs-card">
+          <div class="saved-logs-header">
+            <div>
+              <h3>Saved Maintenance Records</h3>
+              <p>Stored locally in your browser for quick review &amp; export</p>
+            </div>
+            <input type="search" id="logSearchInput" class="log-search" placeholder="Search by Site, Ticket or Task..." aria-label="Search maintenance logs" />
+          </div>
+          <div class="checklist-table-wrap">
+            <table class="checklist-table logs-table">
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Date</th>
+                  <th>Site Name</th>
+                  <th>Task / Fault Type</th>
+                  <th>Technician</th>
+                  <th>Summary</th>
+                  <th style="width: 120px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="savedLogsBody">
+                <tr><td colspan="7" class="empty-logs">No service sheets saved yet. Fill the form above and click &ldquo;Save Service Sheet&rdquo;.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects / Portfolio Section -->
+    <section class="projects section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Featured Projects</span>
+          <h2 class="section-title">Solar Installations Delivering Clean Power</h2>
+          <p class="section-desc">
+            A look at the residential, commercial, and O&amp;M engagements powered by Exalpha Pvt Ltd.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Project categories">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="commercial" role="tab" aria-selected="false">Commercial</button>
+          <button class="filter-btn" data-filter="residential" role="tab" aria-selected="false">Residential</button>
+          <button class="filter-btn" data-filter="om" role="tab" aria-selected="false">O&amp;M</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card" data-category="commercial">
+            <div class="project-thumb thumb-1">
+              <span class="project-tag">Commercial • 500 kW</span>
+            </div>
+            <div class="project-body">
+              <h3>Industrial Manufacturing Rooftop</h3>
+              <p>Turnkey 500 kW grid-tied solar PV plant engineered on a tin-shed industrial roof with zero-penetration clamps and live portal monitoring.</p>
+              <div class="project-meta">
+                <span>Annual Output: ~7.2 Lakh kWh/year</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="residential">
+            <div class="project-thumb thumb-2">
+              <span class="project-tag">Residential • 10 kW</span>
+            </div>
+            <div class="project-body">
+              <h3>Elevated Home Rooftop Solar</h3>
+              <p>10 kW elevated structure preserving terrace space while powering ACs, appliances, and EV charging with net metering.</p>
+              <div class="project-meta">
+                <span>Savings: ₹1.1 Lakh+ annually</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="om">
+            <div class="project-thumb thumb-3">
+              <span class="project-tag">O&amp;M • 2.5 MW</span>
+            </div>
+            <div class="project-body">
+              <h3>Multi-Site Solar O&amp;M &amp; Recovery</h3>
+              <p>Comprehensive inverter diagnostics, DC string rectification, and scheduled cleaning across commercial solar installations.</p>
+              <div class="project-meta">
+                <span>Impact: +14% generation recovery</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="commercial">
+            <div class="project-thumb thumb-4">
+              <span class="project-tag">Hybrid • 100 kW</span>
+            </div>
+            <div class="project-body">
+              <h3>Institutional Hybrid Solar Plant</h3>
+              <p>100 kW solar + battery storage plant ensuring uninterrupted daytime and evening power for an educational campus.</p>
+              <div class="project-meta">
+                <span>Impact: 70% diesel generator reduction</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process section" id="process">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">How It Works</span>
+          <h2 class="section-title">Go Solar in 4 Simple Steps</h2>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <span class="step-num">1</span>
+            <h3>Site Survey</h3>
+            <p>We assess your roof or land area, electricity bills, and shadow profile to size the ideal solar system.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">2</span>
+            <h3>Custom Proposal</h3>
+            <p>Receive a transparent quote with generation estimates, payback timeline, and component specs.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">3</span>
+            <h3>Installation</h3>
+            <p>Our certified engineers complete mounting, wiring, safety earthing, and inverter commissioning cleanly.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">4</span>
+            <h3>Net Metering &amp; O&amp;M</h3>
+            <p>We handle DISCOM grid synchronization and monitor your plant to ensure long-term savings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section section-alt" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-tag">Contact Exalpha Pvt Ltd</span>
+          <h2 class="section-title">Ready to Switch to Solar Energy?</h2>
+          <p class="contact-lead">
+            Call us directly or share your monthly electricity bill and roof area—our solar team will prepare a free custom savings estimate.
+          </p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <strong>Company</strong>
+              <span>Exalpha Pvt Ltd</span>
+            </div>
+            <div class="info-item">
+              <strong>Phone / WhatsApp</strong>
+              <a href="tel:+919473604149">+91 94736 04149</a>
+            </div>
+            <div class="info-item">
+              <strong>Email</strong>
+              <a href="mailto:exalpha9473@gmail.com">exalpha9473@gmail.com</a>
+            </div>
+            <div class="info-item">
+              <strong>Service Region</strong>
+              <span>Uttar Pradesh &amp; Pan-India Solar Projects</span>
+            </div>
+            <div class="info-item">
+              <strong>Working Hours</strong>
+              <span>Mon – Sat, 9:30 AM – 6:30 PM IST</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="e.g., 9473604149" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="service">Solar Requirement</label>
+              <select id="service" name="service">
+                <option value="Residential Rooftop Solar">Residential Rooftop Solar</option>
+                <option value="Commercial / Industrial Solar">Commercial / Industrial Solar</option>
+                <option value="Solar PV O&M Services">Solar PV O&amp;M Services</option>
+                <option value="Hybrid / Battery Storage">Hybrid / Battery Storage</option>
+                <option value="Ground-Mounted Plant">Ground-Mounted Solar Plant</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Project Details / Avg. Monthly Bill *</label>
+            <textarea id="message" name="message" rows="4" placeholder="Share your location, approx. kW requirement or monthly electricity bill..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Request Free Solar Quote</button>
+          <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <img src="assets/exalpha-logo.png" alt="Exalpha Pvt Ltd Logo" class="brand-logo footer-logo" />
+          <span class="logo-text">Exalpha <span>Pvt Ltd</span></span>
+        </a>
+        <p>Delivering clean, high-efficiency solar energy systems and dependable O&amp;M services for homes and businesses.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#services">Solar Solutions</a></li>
+          <li><a href="#maintenance">Maintenance Portal</a></li>
+          <li><a href="#projects">Projects</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="tel:+919473604149">+91 94736 04149</a></li>
+          <li><a href="mailto:exalpha9473@gmail.com">exalpha9473@gmail.com</a></li>
+          <li><a href="#contact">Free Site Survey</a></li>
+          <li><a href="#home">Back to Top</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Solar Tips &amp; Updates</h4>
+        <p>Get subsidy updates and solar maintenance guides.</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <input type="email" id="newsletterEmail" placeholder="Your email address" required aria-label="Email address" />
+          <button type="submit" class="btn btn-primary btn-sm">Join</button>
+        </form>
+        <p class="newsletter-feedback" id="newsletterFeedback" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> Exalpha Pvt Ltd. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
