@@ -82,74 +82,93 @@
   <main>
     <!-- Hero Section -->
     <section class="hero section" id="home">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="badge">
-            <span class="badge-dot"></span>
-            Clean, Reliable &amp; Cost-Saving Solar Power
-          </div>
-          <h1 class="hero-title">
-            Powering a Greener Future with <span class="gradient-text">Solar Energy</span>
-          </h1>
-          <p class="hero-subtitle">
-            Exalpha Pvt Ltd delivers high-efficiency rooftop, commercial, and industrial solar PV installations backed by precision engineering, seamless commissioning, and dependable O&amp;M support.
-          </p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">Get Free Solar Quote</a>
-            <a href="#solutions" class="btn btn-outline">Explore Solutions</a>
+      <!-- Auto-Changing Solar Background Slideshow (EPC, O&M & Solar Plant) -->
+      <div class="hero-bg-slider" id="heroBgSlider" aria-hidden="true">
+        <div class="hero-bg-slide active" style="background-image: url('assets/hero-epc.jpg');" data-caption="EPC • Turnkey Solar Installation"></div>
+        <div class="hero-bg-slide" style="background-image: url('assets/hero-om.jpg');" data-caption="O&amp;M • Solar Plant Maintenance"></div>
+        <div class="hero-bg-slide" style="background-image: url('assets/hero-solar-plant.jpg');" data-caption="Utility &amp; Commercial Solar Plants"></div>
+        <div class="hero-bg-overlay"></div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="badge">
+              <span class="badge-dot"></span>
+              Clean, Reliable &amp; Cost-Saving Solar Power
+            </div>
+            <h1 class="hero-title">
+              Powering a Greener Future with <span class="gradient-text">Solar Energy</span>
+            </h1>
+            <p class="hero-subtitle">
+              Exalpha Pvt Ltd delivers high-efficiency rooftop, commercial, and industrial solar PV installations backed by precision engineering, seamless commissioning, and dependable O&amp;M support.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">Get Free Solar Quote</a>
+              <a href="#solutions" class="btn btn-outline">Explore Solutions</a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-item">
+                <strong class="stat-number" data-target="150">0</strong><span class="stat-plus">+</span>
+                <span class="stat-label">Solar Installations</span>
+              </div>
+              <div class="stat-item">
+                <strong class="stat-number" data-target="25">0</strong><span class="stat-plus"> MW</span>
+                <span class="stat-label">Capacity Commissioned</span>
+              </div>
+              <div class="stat-item">
+                <strong class="stat-number" data-target="80">0</strong><span class="stat-plus">%</span>
+                <span class="stat-label">Avg. Bill Savings</span>
+              </div>
+            </div>
           </div>
 
-          <div class="hero-stats">
-            <div class="stat-item">
-              <strong class="stat-number" data-target="150">0</strong><span class="stat-plus">+</span>
-              <span class="stat-label">Solar Installations</span>
-            </div>
-            <div class="stat-item">
-              <strong class="stat-number" data-target="25">0</strong><span class="stat-plus"> MW</span>
-              <span class="stat-label">Capacity Commissioned</span>
-            </div>
-            <div class="stat-item">
-              <strong class="stat-number" data-target="80">0</strong><span class="stat-plus">%</span>
-              <span class="stat-label">Avg. Bill Savings</span>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="dashboard-card">
+              <div class="dashboard-header">
+                <div class="window-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="dashboard-title">Solar Plant Telemetry</span>
+                <span class="status-pill">Generating</span>
+              </div>
+              <div class="dashboard-metrics">
+                <div class="metric-box">
+                  <span class="metric-label">Performance Ratio (PR)</span>
+                  <strong class="metric-value">84.6%</strong>
+                  <div class="progress-bar"><div class="progress-fill" style="width: 85%"></div></div>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Plant Availability</span>
+                  <strong class="metric-value">99.8%</strong>
+                  <div class="progress-bar"><div class="progress-fill accent" style="width: 98%"></div></div>
+                </div>
+              </div>
+              <div class="chart-mock">
+                <div class="bar" style="height: 44%"><span>9 AM</span></div>
+                <div class="bar" style="height: 76%"><span>11 AM</span></div>
+                <div class="bar active" style="height: 95%"><span>1 PM</span></div>
+                <div class="bar" style="height: 68%"><span>3 PM</span></div>
+                <div class="bar" style="height: 36%"><span>5 PM</span></div>
+              </div>
+              <div class="floating-chip">
+                <span class="chip-icon">☀</span>
+                <div>
+                  <strong>25-Year Output Warranty</strong>
+                  <small>Tier-1 Panels • MNRE-Aligned Standards</small>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="dashboard-card">
-            <div class="dashboard-header">
-              <div class="window-dots">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="dashboard-title">Solar Plant Telemetry</span>
-              <span class="status-pill">Generating</span>
-            </div>
-            <div class="dashboard-metrics">
-              <div class="metric-box">
-                <span class="metric-label">Performance Ratio (PR)</span>
-                <strong class="metric-value">84.6%</strong>
-                <div class="progress-bar"><div class="progress-fill" style="width: 85%"></div></div>
-              </div>
-              <div class="metric-box">
-                <span class="metric-label">Plant Availability</span>
-                <strong class="metric-value">99.8%</strong>
-                <div class="progress-bar"><div class="progress-fill accent" style="width: 98%"></div></div>
-              </div>
-            </div>
-            <div class="chart-mock">
-              <div class="bar" style="height: 44%"><span>9 AM</span></div>
-              <div class="bar" style="height: 76%"><span>11 AM</span></div>
-              <div class="bar active" style="height: 95%"><span>1 PM</span></div>
-              <div class="bar" style="height: 68%"><span>3 PM</span></div>
-              <div class="bar" style="height: 36%"><span>5 PM</span></div>
-            </div>
-            <div class="floating-chip">
-              <span class="chip-icon">☀</span>
-              <div>
-                <strong>25-Year Output Warranty</strong>
-                <small>Tier-1 Panels • MNRE-Aligned Standards</small>
-              </div>
-            </div>
+        <div class="hero-slider-controls" aria-label="Hero background slideshow">
+          <span class="hero-slide-caption" id="heroSlideCaption">EPC • Turnkey Solar Installation</span>
+          <div class="hero-slide-dots">
+            <button type="button" class="hero-dot active" data-slide="0" aria-label="EPC Solar Installation slide"></button>
+            <button type="button" class="hero-dot" data-slide="1" aria-label="O&amp;M Plant Maintenance slide"></button>
+            <button type="button" class="hero-dot" data-slide="2" aria-label="Solar Power Plant slide"></button>
           </div>
         </div>
       </div>

@@ -870,4 +870,44 @@ document.addEventListener("DOMContentLoaded", () => {
   } else if (window.location.hash === "#projects") {
     activateSolutionTab("epc", "projects");
   }
+
+  // 11. Automatic Hero Background Slideshow (EPC, O&M & Solar Plant)
+  const heroSlides = document.querySelectorAll(".hero-bg-slide");
+  const heroDots = document.querySelectorAll(".hero-dot");
+  const heroCaption = document.getElementById("heroSlideCaption");
+
+  if (heroSlides.length > 1) {
+    let currentSlide = 0;
+    let slideTimer = null;
+
+    const showHeroSlide = (index) => {
+      currentSlide = (index + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === currentSlide);
+      });
+      heroDots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentSlide);
+      });
+      if (heroCaption && heroSlides[currentSlide].dataset.caption) {
+        heroCaption.textContent = heroSlides[currentSlide].dataset.caption;
+      }
+    };
+
+    const startHeroSlideshow = () => {
+      if (slideTimer) clearInterval(slideTimer);
+      slideTimer = setInterval(() => {
+        showHeroSlide(currentSlide + 1);
+      }, 4500);
+    };
+
+    heroDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const idx = Number(dot.dataset.slide || 0);
+        showHeroSlide(idx);
+        startHeroSlideshow();
+      });
+    });
+
+    startHeroSlideshow();
+  }
 });

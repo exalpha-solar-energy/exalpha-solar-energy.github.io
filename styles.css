@@ -354,9 +354,51 @@ ul {
   transition: all var(--transition);
 }
 
-/* Hero Section */
+/* Hero Section with Auto-Changing Solar Background */
 .hero {
-  padding: 72px 0 96px;
+  position: relative;
+  overflow: hidden;
+  padding: 78px 0 64px;
+  color: #ffffff;
+}
+
+.hero-bg-slider {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.2s ease-in-out, transform 6.5s ease-out;
+  will-change: opacity, transform;
+}
+
+.hero-bg-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(5, 24, 15, 0.86) 0%,
+    rgba(7, 36, 22, 0.72) 52%,
+    rgba(5, 24, 15, 0.78) 100%
+  );
+  z-index: 1;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-grid {
@@ -372,18 +414,20 @@ ul {
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(22, 163, 74, 0.12);
-  color: var(--primary);
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(134, 239, 172, 0.35);
+  color: #bbf7d0;
   font-size: 0.85rem;
   font-weight: 600;
   margin-bottom: 20px;
+  backdrop-filter: blur(6px);
 }
 
 .badge-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--primary);
+  background: #4ade80;
 }
 
 .hero-title {
@@ -391,10 +435,12 @@ ul {
   line-height: 1.12;
   letter-spacing: -0.03em;
   margin-bottom: 20px;
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background: linear-gradient(135deg, #4ade80, #a7f3d0);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -402,7 +448,7 @@ ul {
 
 .hero-subtitle {
   font-size: 1.08rem;
-  color: var(--text-muted);
+  color: rgba(236, 253, 245, 0.88);
   margin-bottom: 30px;
   max-width: 540px;
 }
@@ -414,33 +460,89 @@ ul {
   margin-bottom: 42px;
 }
 
+.hero .btn-outline {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+.hero .btn-outline:hover {
+  border-color: #4ade80;
+  color: #bbf7d0;
+  background: rgba(34, 197, 94, 0.18);
+}
+
 .hero-stats {
   display: flex;
   gap: 34px;
   padding-top: 24px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .stat-number, .stat-plus {
   font-size: 1.7rem;
   font-weight: 800;
-  color: var(--text);
+  color: #ffffff;
 }
 
 .stat-plus {
-  color: var(--primary);
+  color: #4ade80;
 }
 
 .stat-label {
   display: block;
   font-size: 0.84rem;
-  color: var(--text-muted);
+  color: rgba(236, 253, 245, 0.78);
+}
+
+.hero-slider-controls {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-slide-caption {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #dcfce7;
+  background: rgba(5, 24, 15, 0.55);
+  border: 1px solid rgba(134, 239, 172, 0.3);
+  padding: 6px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
+.hero-slide-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.hero-dot.active {
+  width: 28px;
+  background: #4ade80;
 }
 
 /* Hero Visual Card */
 .dashboard-card {
   position: relative;
   background: var(--surface);
+  color: var(--text);
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 24px;
