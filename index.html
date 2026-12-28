@@ -44,13 +44,13 @@
               <li>
                 <a href="#solutions" class="dropdown-item" data-solution-tab="epc">
                   <strong>EPC (Project Team)</strong>
-                  <span>11 Sub-Categories &amp; Featured Projects</span>
+                  <span>Engineering, Procurement &amp; Construction</span>
                 </a>
               </li>
               <li>
                 <a href="#solutions" class="dropdown-item" data-solution-tab="om">
                   <strong>O&amp;M (O&amp;M Team)</strong>
-                  <span>12 Sub-Categories &amp; Service Sheet Portal</span>
+                  <span>Operations &amp; Maintenance Services</span>
                 </a>
               </li>
             </ul>
@@ -244,12 +244,12 @@
           <button type="button" class="solution-tab-btn active" id="tabBtnEpc" data-solution-panel="epc" role="tab" aria-selected="true" aria-controls="solution-epc">
             <span class="tab-pill">Part 1</span>
             <strong>EPC</strong>
-            <small>Project Team • 11 Sub-Categories &amp; Projects</small>
+            <small>Project Team • Turnkey Solar Projects</small>
           </button>
           <button type="button" class="solution-tab-btn" id="tabBtnOm" data-solution-panel="om" role="tab" aria-selected="false" aria-controls="solution-om">
             <span class="tab-pill">Part 2</span>
             <strong>O&amp;M</strong>
-            <small>O&amp;M Team • 12 Sub-Categories &amp; Service Sheet Portal</small>
+            <small>O&amp;M Team • Operations &amp; Maintenance</small>
           </button>
         </div>
 
@@ -258,8 +258,8 @@
           <div class="solution-panel-header">
             <div>
               <span class="section-tag">EPC • Project Team</span>
-              <h3>Engineering, Procurement &amp; Construction Sub-Categories</h3>
-              <p>Structured 11-stage solar EPC workflow from initial site survey to formal O&amp;M handover.</p>
+              <h3>Engineering, Procurement &amp; Construction</h3>
+              <p>Structured end-to-end solar EPC workflow from initial site survey to formal O&amp;M handover.</p>
             </div>
             <a href="#projects" class="btn btn-outline btn-sm">View EPC Projects &darr;</a>
           </div>
@@ -463,10 +463,9 @@
           <div class="solution-panel-header">
             <div>
               <span class="section-tag">O&amp;M • O&amp;M Team</span>
-              <h3>Operations &amp; Maintenance Sub-Categories</h3>
-              <p>Comprehensive 12-part O&amp;M framework keeping solar plants safe, compliant, and generating at peak PR.</p>
+              <h3>Operations &amp; Maintenance</h3>
+              <p>Comprehensive solar plant operations and maintenance framework keeping assets safe, compliant, and generating at peak PR.</p>
             </div>
-            <a href="#maintenance" class="btn btn-primary btn-sm">Open Service Sheet Portal &darr;</a>
           </div>
 
           <div class="solution-subgrid">
@@ -492,7 +491,6 @@
                 <li>Track grid availability and downtime</li>
                 <li>Identify low/zero generation and abnormal trends</li>
               </ul>
-              <button type="button" class="subcard-link" data-open-task="Generation Issue">Log in Service Sheet &rarr;</button>
             </article>
 
             <article class="solution-subcard">
@@ -505,7 +503,6 @@
                 <li>Inspect modules, structures, cables, connectors, inverter ventilation, ACDB/DCDB, earthing &amp; LA</li>
                 <li>Tighten only as per approved torque/OEM procedure</li>
               </ul>
-              <button type="button" class="subcard-link" data-open-task="Preventive Maintenance">Open PM Checklist &rarr;</button>
             </article>
 
             <article class="solution-subcard">
@@ -518,7 +515,6 @@
                 <li>Resolve connector heating, cable damage &amp; ACDB/MCCB/ACB trips</li>
                 <li>Handle breakdowns and restore plant safely</li>
               </ul>
-              <button type="button" class="subcard-link" data-open-task="Corrective Maintenance">Open CM Fault Sheet &rarr;</button>
             </article>
 
             <article class="solution-subcard">
@@ -531,7 +527,6 @@
                 <li>Inspect terminations &amp; conduct thermography</li>
                 <li>Test insulation resistance &amp; earthing resistance as per approved procedure</li>
               </ul>
-              <button type="button" class="subcard-link" data-open-task="Quality Check">Open Quality Check &rarr;</button>
             </article>
 
             <article class="solution-subcard">
@@ -580,7 +575,6 @@
                 <li>Coordinate OEM, DISCOM &amp; vendor visits</li>
                 <li>Communicate status and confirm closure with client</li>
               </ul>
-              <button type="button" class="subcard-link" data-open-task="DISCOM Issue">Log DISCOM / Client Ticket &rarr;</button>
             </article>
 
             <article class="solution-subcard">
@@ -605,7 +599,6 @@
                 <li>Coordinate with Project Team/vendor</li>
                 <li>Verify corrective action and prevent recurrence</li>
               </ul>
-              <button type="button" class="subcard-link" data-open-task="Rework">Open Rework Sheet &rarr;</button>
             </article>
 
             <article class="solution-subcard">
@@ -619,152 +612,6 @@
                 <li>Update maintenance plan &amp; annual performance review</li>
               </ul>
             </article>
-          </div>
-
-          <!-- O&M Maintenance Service Sheet Portal -->
-          <div class="solution-subblock maintenance" id="maintenance">
-            <div class="solution-panel-header">
-              <div>
-                <span class="section-tag">O&amp;M Maintenance Portal</span>
-                <h3>Solar Plant Service &amp; Maintenance Sheet</h3>
-                <p>Digital field service sheet for Exalpha Pvt Ltd O&amp;M teams—select Task Type &amp; Fault Type to load dynamic checklists, save site logs, export CSV, or print a client report.</p>
-              </div>
-            </div>
-
-            <div class="service-sheet-card" id="serviceSheetCard">
-              <div class="sheet-topbar">
-                <div>
-                  <h3>Exalpha Solar O&amp;M Service Sheet</h3>
-                  <p>Dynamic Preventive, Corrective, Rework &amp; Quality Audit Portal</p>
-                </div>
-                <div class="sheet-top-actions">
-                  <button type="button" class="btn btn-outline btn-sm" id="btnNewTicket">+ New Ticket</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="btnExportCsv">Export CSV</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="btnPrintSheet">Print / PDF</button>
-                  <button type="button" class="btn btn-primary btn-sm" id="btnCopySummary">Copy Summary</button>
-                </div>
-              </div>
-
-              <form id="maintenanceForm" novalidate>
-                <!-- Section A: General Details -->
-                <div class="sheet-block">
-                  <div class="sheet-block-title"><span class="block-badge">A</span> General Details</div>
-                  <div class="sheet-grid-3">
-                    <div class="form-group">
-                      <label for="msTicketId">Ticket ID *</label>
-                      <input type="text" id="msTicketId" required placeholder="e.g., EXA-2026-001" />
-                    </div>
-                    <div class="form-group">
-                      <label for="msSiteName">Site Name *</label>
-                      <input type="text" id="msSiteName" required placeholder="Enter solar plant / site name" />
-                    </div>
-                    <div class="form-group">
-                      <label for="msCapacity">Total DC Capacity (kWp)</label>
-                      <input type="number" step="0.01" id="msCapacity" placeholder="e.g., 100" />
-                    </div>
-                    <div class="form-group">
-                      <label for="msInverters">No. of Inverters</label>
-                      <input type="number" id="msInverters" min="0" placeholder="e.g., 2" />
-                    </div>
-                    <div class="form-group">
-                      <label for="msModules">No. of Modules</label>
-                      <input type="number" id="msModules" min="0" placeholder="e.g., 180" />
-                    </div>
-                    <div class="form-group">
-                      <label for="msTechnician">Site Technician / Engineer *</label>
-                      <input type="text" id="msTechnician" required placeholder="e.g., Rishikant Yadav" />
-                    </div>
-                    <div class="form-group">
-                      <label for="msDateTime">Date / Time *</label>
-                      <input type="datetime-local" id="msDateTime" required />
-                    </div>
-                    <div class="form-group">
-                      <label for="msTaskType">Task Type *</label>
-                      <select id="msTaskType" required>
-                        <option value="Corrective Maintenance">Corrective Maintenance</option>
-                        <option value="Preventive Maintenance">Preventive Maintenance</option>
-                        <option value="Rework">Rework</option>
-                        <option value="Quality Check">Quality Check</option>
-                        <option value="DISCOM Issue">DISCOM Issue</option>
-                        <option value="Pre-Monsoon Activity">Pre-Monsoon Activity</option>
-                        <option value="Generation Issue">Generation Issue</option>
-                        <option value="Site Visit">Site Visit</option>
-                      </select>
-                    </div>
-                    <div class="form-group" id="faultTypeWrapper">
-                      <label for="msFaultType">Fault Type *</label>
-                      <select id="msFaultType"></select>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Section B: Dynamic Checklist / Fault Items -->
-                <div class="sheet-block">
-                  <div class="sheet-block-header">
-                    <div class="sheet-block-title">
-                      <span class="block-badge">B</span>
-                      <span id="dynamicChecklistTitle">Fault Items: DCDB</span>
-                    </div>
-                    <span class="checklist-count" id="checklistCount">0 items</span>
-                  </div>
-                  <div class="checklist-table-wrap">
-                    <table class="checklist-table">
-                      <thead>
-                        <tr>
-                          <th style="width: 56px;">SN</th>
-                          <th>Check Point / Fault Item</th>
-                          <th style="width: 110px;" id="colRiskHeader" class="hidden">Risk</th>
-                          <th style="width: 160px;">Status</th>
-                          <th>Observation / Remarks</th>
-                        </tr>
-                      </thead>
-                      <tbody id="dynamicChecklistBody"></tbody>
-                    </table>
-                  </div>
-                </div>
-
-                <!-- Overall Remarks & Submit -->
-                <div class="sheet-footer-row">
-                  <div class="form-group" style="flex: 1; margin-bottom: 0;">
-                    <label for="msRemarks">Action Taken / Overall Site Remarks</label>
-                    <textarea id="msRemarks" rows="2" placeholder="Add work summary, spare parts used, or pending follow-up..."></textarea>
-                  </div>
-                  <div class="sheet-submit-box">
-                    <button type="submit" class="btn btn-primary">Save Service Sheet</button>
-                  </div>
-                </div>
-                <p class="form-feedback" id="maintenanceFeedback" role="status" aria-live="polite"></p>
-              </form>
-            </div>
-
-            <!-- Saved Maintenance Logs -->
-            <div class="saved-logs-card">
-              <div class="saved-logs-header">
-                <div>
-                  <h3>Saved Maintenance Records</h3>
-                  <p>Stored locally in your browser for quick review &amp; export</p>
-                </div>
-                <input type="search" id="logSearchInput" class="log-search" placeholder="Search by Site, Ticket or Task..." aria-label="Search maintenance logs" />
-              </div>
-              <div class="checklist-table-wrap">
-                <table class="checklist-table logs-table">
-                  <thead>
-                    <tr>
-                      <th>Ticket ID</th>
-                      <th>Date</th>
-                      <th>Site Name</th>
-                      <th>Task / Fault Type</th>
-                      <th>Technician</th>
-                      <th>Summary</th>
-                      <th style="width: 120px;">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody id="savedLogsBody">
-                    <tr><td colspan="7" class="empty-logs">No service sheets saved yet. Fill the form above and click &ldquo;Save Service Sheet&rdquo;.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
           </div>
 
           <!-- O&M Project Highlight -->
@@ -919,7 +766,7 @@
           <li><a href="#about">About Us</a></li>
           <li><a href="#leadership">Leadership</a></li>
           <li><a href="#solutions" data-solution-tab="epc">EPC Solutions &amp; Projects</a></li>
-          <li><a href="#solutions" data-solution-tab="om">O&amp;M Solutions &amp; Portal</a></li>
+          <li><a href="#solutions" data-solution-tab="om">O&amp;M Solutions</a></li>
           <li><a href="#contact">Contact Us</a></li>
         </ul>
       </div>
