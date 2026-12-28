@@ -36,9 +36,25 @@
           <li><a href="#home" class="nav-link active">Home</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#leadership" class="nav-link">Leadership</a></li>
-          <li><a href="#services" class="nav-link">Solutions</a></li>
-          <li><a href="#maintenance" class="nav-link">Maintenance</a></li>
-          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li class="nav-dropdown" id="solutionsDropdown">
+            <a href="#solutions" class="nav-link nav-dropdown-toggle" id="solutionsNavLink" aria-haspopup="true" aria-expanded="false">
+              Solutions <span class="dropdown-caret" aria-hidden="true">&#9662;</span>
+            </a>
+            <ul class="dropdown-menu" aria-label="Solutions Categories">
+              <li>
+                <a href="#solutions" class="dropdown-item" data-solution-tab="epc">
+                  <strong>EPC (Project Team)</strong>
+                  <span>11 Sub-Categories &amp; Featured Projects</span>
+                </a>
+              </li>
+              <li>
+                <a href="#solutions" class="dropdown-item" data-solution-tab="om">
+                  <strong>O&amp;M (O&amp;M Team)</strong>
+                  <span>12 Sub-Categories &amp; Service Sheet Portal</span>
+                </a>
+              </li>
+            </ul>
+          </li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
@@ -80,7 +96,7 @@
           </p>
           <div class="hero-actions">
             <a href="#contact" class="btn btn-primary">Get Free Solar Quote</a>
-            <a href="#services" class="btn btn-outline">Explore Solutions</a>
+            <a href="#solutions" class="btn btn-outline">Explore Solutions</a>
           </div>
 
           <div class="hero-stats">
@@ -212,299 +228,568 @@
       </div>
     </section>
 
-    <!-- Services Section -->
-    <section class="services section" id="services">
+    <!-- Unified Solutions Section (EPC & O&M) -->
+    <section class="solutions section section-alt" id="solutions">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Our Solar Solutions</span>
-          <h2 class="section-title">End-to-End Solar EPC &amp; Maintenance</h2>
+          <span class="section-tag">Exalpha Solutions</span>
+          <h2 class="section-title">Solar EPC &amp; O&amp;M Solutions</h2>
           <p class="section-desc">
-            Customized solar systems built to lower electricity bills, cut carbon emissions, and deliver fast ROI.
+            End-to-end solar project execution and lifecycle asset care—organized into two dedicated divisions: <strong>EPC (Project Team)</strong> and <strong>O&amp;M (Operations &amp; Maintenance Team)</strong>.
           </p>
         </div>
 
-        <div class="services-grid">
-          <article class="service-card">
-            <div class="service-icon">01</div>
-            <h3>Residential Rooftop Solar</h3>
-            <p>Grid-tied and hybrid rooftop systems (3 kW – 15 kW) tailored for homes with full net-metering and subsidy support.</p>
-            <ul class="service-points">
-              <li>Up to 80% electricity bill reduction</li>
-              <li>Clean, weather-proof mounting</li>
-            </ul>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon">02</div>
-            <h3>Commercial &amp; Industrial Solar</h3>
-            <p>High-capacity solar plants (25 kW – 5 MW+) for factories, cold storages, hospitals, schools, and warehouses.</p>
-            <ul class="service-points">
-              <li>Fast 3–4 year payback period</li>
-              <li>Accelerated depreciation benefits</li>
-            </ul>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon">03</div>
-            <h3>Solar PV O&amp;M Services</h3>
-            <p>Preventive and corrective maintenance to keep your plant performing at peak PR year after year.</p>
-            <ul class="service-points">
-              <li>SCADA / portal fault diagnostics</li>
-              <li>String health &amp; inverter servicing</li>
-            </ul>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon">04</div>
-            <h3>Hybrid &amp; Battery Storage</h3>
-            <p>Uninterrupted clean power with lithium-ion battery storage systems ideal for areas with frequent grid outages.</p>
-            <ul class="service-points">
-              <li>Seamless backup switchover</li>
-              <li>Smart load prioritization</li>
-            </ul>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon">05</div>
-            <h3>Ground-Mounted Solar Plants</h3>
-            <p>Turnkey utility and captive ground-mounted solar EPC from civil foundation to HT/LT grid synchronization.</p>
-            <ul class="service-points">
-              <li>Structural &amp; electrical engineering</li>
-              <li>End-to-end CEIG &amp; DISCOM approvals</li>
-            </ul>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon">06</div>
-            <h3>Energy Audits &amp; Upgrades</h3>
-            <p>Revamp underperforming solar plants with inverter retrofits, re-stringing, and real-time monitoring integration.</p>
-            <ul class="service-points">
-              <li>IV-curve &amp; thermal inspection</li>
-              <li>Generation recovery plans</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Solar O&M Maintenance Service Sheet Portal -->
-    <section class="maintenance section section-alt" id="maintenance">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">O&amp;M Maintenance Portal</span>
-          <h2 class="section-title">Solar Plant Service &amp; Maintenance Sheet</h2>
-          <p class="section-desc">
-            Digital field service sheet for Exalpha Pvt Ltd O&amp;M teams—select Task Type &amp; Fault Type to load dynamic checklists, save site logs, export CSV, or print a client report.
-          </p>
+        <!-- Main 2-Part Category Switcher: EPC & O&M -->
+        <div class="solution-tabs" role="tablist" aria-label="Solar Solution Divisions">
+          <button type="button" class="solution-tab-btn active" id="tabBtnEpc" data-solution-panel="epc" role="tab" aria-selected="true" aria-controls="solution-epc">
+            <span class="tab-pill">Part 1</span>
+            <strong>EPC</strong>
+            <small>Project Team • 11 Sub-Categories &amp; Projects</small>
+          </button>
+          <button type="button" class="solution-tab-btn" id="tabBtnOm" data-solution-panel="om" role="tab" aria-selected="false" aria-controls="solution-om">
+            <span class="tab-pill">Part 2</span>
+            <strong>O&amp;M</strong>
+            <small>O&amp;M Team • 12 Sub-Categories &amp; Service Sheet Portal</small>
+          </button>
         </div>
 
-        <div class="service-sheet-card" id="serviceSheetCard">
-          <div class="sheet-topbar">
+        <!-- PART 1: EPC (Project Team) -->
+        <div class="solution-panel" id="solution-epc" role="tabpanel" aria-labelledby="tabBtnEpc">
+          <div class="solution-panel-header">
             <div>
-              <h3>Exalpha Solar O&amp;M Service Sheet</h3>
-              <p>Dynamic Preventive, Corrective, Rework &amp; Quality Audit Portal</p>
+              <span class="section-tag">EPC • Project Team</span>
+              <h3>Engineering, Procurement &amp; Construction Sub-Categories</h3>
+              <p>Structured 11-stage solar EPC workflow from initial site survey to formal O&amp;M handover.</p>
             </div>
-            <div class="sheet-top-actions">
-              <button type="button" class="btn btn-outline btn-sm" id="btnNewTicket">+ New Ticket</button>
-              <button type="button" class="btn btn-outline btn-sm" id="btnExportCsv">Export CSV</button>
-              <button type="button" class="btn btn-outline btn-sm" id="btnPrintSheet">Print / PDF</button>
-              <button type="button" class="btn btn-primary btn-sm" id="btnCopySummary">Copy Summary</button>
-            </div>
+            <a href="#projects" class="btn btn-outline btn-sm">View EPC Projects &darr;</a>
           </div>
 
-          <form id="maintenanceForm" novalidate>
-            <!-- Section A: General Details -->
-            <div class="sheet-block">
-              <div class="sheet-block-title"><span class="block-badge">A</span> General Details</div>
-              <div class="sheet-grid-3">
-                <div class="form-group">
-                  <label for="msTicketId">Ticket ID *</label>
-                  <input type="text" id="msTicketId" required placeholder="e.g., EXA-2026-001" />
-                </div>
-                <div class="form-group">
-                  <label for="msSiteName">Site Name *</label>
-                  <input type="text" id="msSiteName" required placeholder="Enter solar plant / site name" />
-                </div>
-                <div class="form-group">
-                  <label for="msCapacity">Total DC Capacity (kWp)</label>
-                  <input type="number" step="0.01" id="msCapacity" placeholder="e.g., 100" />
-                </div>
-                <div class="form-group">
-                  <label for="msInverters">No. of Inverters</label>
-                  <input type="number" id="msInverters" min="0" placeholder="e.g., 2" />
-                </div>
-                <div class="form-group">
-                  <label for="msModules">No. of Modules</label>
-                  <input type="number" id="msModules" min="0" placeholder="e.g., 180" />
-                </div>
-                <div class="form-group">
-                  <label for="msTechnician">Site Technician / Engineer *</label>
-                  <input type="text" id="msTechnician" required placeholder="e.g., Rishikant Yadav" />
-                </div>
-                <div class="form-group">
-                  <label for="msDateTime">Date / Time *</label>
-                  <input type="datetime-local" id="msDateTime" required />
-                </div>
-                <div class="form-group">
-                  <label for="msTaskType">Task Type *</label>
-                  <select id="msTaskType" required>
-                    <option value="Corrective Maintenance">Corrective Maintenance</option>
-                    <option value="Preventive Maintenance">Preventive Maintenance</option>
-                    <option value="Rework">Rework</option>
-                    <option value="Quality Check">Quality Check</option>
-                    <option value="DISCOM Issue">DISCOM Issue</option>
-                    <option value="Pre-Monsoon Activity">Pre-Monsoon Activity</option>
-                    <option value="Generation Issue">Generation Issue</option>
-                    <option value="Site Visit">Site Visit</option>
-                  </select>
-                </div>
-                <div class="form-group" id="faultTypeWrapper">
-                  <label for="msFaultType">Fault Type *</label>
-                  <select id="msFaultType"></select>
-                </div>
+          <div class="solution-subgrid">
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">01</span>
+                <h4>Site Survey &amp; Feasibility</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Site inspection &amp; roof/land area assessment</li>
+                <li>Shadow analysis &amp; load assessment</li>
+                <li>Existing electrical system inspection &amp; feasibility review</li>
+              </ul>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">02</span>
+                <h4>Engineering &amp; Design</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Finalize plant capacity, module layout &amp; inverter selection</li>
+                <li>DC/AC cable sizing &amp; Single Line Diagram (SLD)</li>
+                <li>Earthing, lightning protection &amp; structure drawings</li>
+              </ul>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">03</span>
+                <h4>Procurement &amp; Logistics</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Prepare BOM/BOQ &amp; procure modules, inverter, structures, cables &amp; electrical equipment</li>
+                <li>Coordinate transport and site delivery</li>
+                <li>Verify material quantity and physical condition</li>
+              </ul>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">04</span>
+                <h4>Civil &amp; Structure Work</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Foundation/civil work &amp; MMS installation</li>
+                <li>Alignment, leveling &amp; walkway installation</li>
+                <li>Roof leakage prevention and restoration</li>
+              </ul>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">05</span>
+                <h4>Module Installation</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Install modules as per approved layout</li>
+                <li>Verify orientation, tilt and proper clamping</li>
+                <li>Record serial numbers &amp; inspect glass/frame damage</li>
+              </ul>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">06</span>
+                <h4>Electrical Installation</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Install inverter, DC/AC cables, MC4 connectors &amp; ACDB/DCDB</li>
+                <li>LT panel connections &amp; transformer interface</li>
+                <li>Earthing and lightning arrestor installation</li>
+              </ul>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">07</span>
+                <h4>Testing &amp; Commissioning</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Polarity, string Voc/current, insulation resistance, earthing &amp; protection checks</li>
+                <li>Inverter commissioning &amp; grid synchronization</li>
+                <li>Resolve commissioning issues</li>
+              </ul>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">08</span>
+                <h4>Quality Assurance / QC</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Inspect workmanship and materials</li>
+                <li>Verify approved drawings &amp; technical specifications</li>
+                <li>Raise/close construction punch points &amp; document non-conformities</li>
+              </ul>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">09</span>
+                <h4>Safety &amp; HSE</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Prepare site safety plan, toolbox talks &amp; PPE compliance</li>
+                <li>Work permits, LOTO &amp; work-at-height controls</li>
+                <li>Electrical safety controls &amp; incident reporting</li>
+              </ul>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">10</span>
+                <h4>Documentation &amp; As-built</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Prepare as-built SLD/layout &amp; equipment datasheets</li>
+                <li>Serial number records, warranties &amp; test reports</li>
+                <li>O&amp;M manuals and commissioning documents</li>
+              </ul>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">11</span>
+                <h4>O&amp;M Handover</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Conduct joint inspection &amp; share plant baseline data</li>
+                <li>List pending items &amp; close critical punch points</li>
+                <li>Obtain formal O&amp;M acceptance</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- EPC Featured Projects -->
+          <div class="solution-subblock" id="projects">
+            <div class="solution-panel-header">
+              <div>
+                <span class="section-tag">EPC Portfolio</span>
+                <h3>Featured Solar EPC Projects</h3>
+                <p>Residential, commercial, and hybrid solar installations delivered by Exalpha Pvt Ltd.</p>
               </div>
             </div>
 
-            <!-- Section B: Dynamic Checklist / Fault Items -->
-            <div class="sheet-block">
-              <div class="sheet-block-header">
-                <div class="sheet-block-title">
-                  <span class="block-badge">B</span>
-                  <span id="dynamicChecklistTitle">Fault Items: DCDB</span>
+            <div class="filter-bar" role="tablist" aria-label="Project categories">
+              <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button class="filter-btn" data-filter="commercial" role="tab" aria-selected="false">Commercial</button>
+              <button class="filter-btn" data-filter="residential" role="tab" aria-selected="false">Residential</button>
+              <button class="filter-btn" data-filter="hybrid" role="tab" aria-selected="false">Hybrid</button>
+            </div>
+
+            <div class="projects-grid">
+              <article class="project-card" data-category="commercial">
+                <div class="project-thumb thumb-1">
+                  <span class="project-tag">Commercial • 500 kW</span>
                 </div>
-                <span class="checklist-count" id="checklistCount">0 items</span>
+                <div class="project-body">
+                  <h3>Industrial Manufacturing Rooftop</h3>
+                  <p>Turnkey 500 kW grid-tied solar PV plant engineered on a tin-shed industrial roof with zero-penetration clamps and live portal monitoring.</p>
+                  <div class="project-meta">
+                    <span>Annual Output: ~7.2 Lakh kWh/year</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="project-card" data-category="residential">
+                <div class="project-thumb thumb-2">
+                  <span class="project-tag">Residential • 10 kW</span>
+                </div>
+                <div class="project-body">
+                  <h3>Elevated Home Rooftop Solar</h3>
+                  <p>10 kW elevated structure preserving terrace space while powering ACs, appliances, and EV charging with net metering.</p>
+                  <div class="project-meta">
+                    <span>Savings: ₹1.1 Lakh+ annually</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="project-card" data-category="hybrid">
+                <div class="project-thumb thumb-4">
+                  <span class="project-tag">Hybrid • 100 kW</span>
+                </div>
+                <div class="project-body">
+                  <h3>Institutional Hybrid Solar Plant</h3>
+                  <p>100 kW solar + battery storage plant ensuring uninterrupted daytime and evening power for an educational campus.</p>
+                  <div class="project-meta">
+                    <span>Impact: 70% diesel generator reduction</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART 2: O&M (O&M Team) -->
+        <div class="solution-panel hidden" id="solution-om" role="tabpanel" aria-labelledby="tabBtnOm">
+          <div class="solution-panel-header">
+            <div>
+              <span class="section-tag">O&amp;M • O&amp;M Team</span>
+              <h3>Operations &amp; Maintenance Sub-Categories</h3>
+              <p>Comprehensive 12-part O&amp;M framework keeping solar plants safe, compliant, and generating at peak PR.</p>
+            </div>
+            <a href="#maintenance" class="btn btn-primary btn-sm">Open Service Sheet Portal &darr;</a>
+          </div>
+
+          <div class="solution-subgrid">
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">01</span>
+                <h4>Plant Handover &amp; Initial Audit</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Verify project handover documents &amp; inspect plant</li>
+                <li>Validate SLD/layout and equipment details</li>
+                <li>Record baseline condition &amp; raise punch points</li>
+              </ul>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">02</span>
+                <h4>Plant Monitoring &amp; Operation</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Monitor plant/inverter status, generation &amp; PR/CUF</li>
+                <li>Track grid availability and downtime</li>
+                <li>Identify low/zero generation and abnormal trends</li>
+              </ul>
+              <button type="button" class="subcard-link" data-open-task="Generation Issue">Log in Service Sheet &rarr;</button>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">03</span>
+                <h4>Preventive Maintenance (PM)</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Clean modules as per site plan</li>
+                <li>Inspect modules, structures, cables, connectors, inverter ventilation, ACDB/DCDB, earthing &amp; LA</li>
+                <li>Tighten only as per approved torque/OEM procedure</li>
+              </ul>
+              <button type="button" class="subcard-link" data-open-task="Preventive Maintenance">Open PM Checklist &rarr;</button>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">04</span>
+                <h4>Corrective Maintenance (CM)</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Troubleshoot inverter faults, low generation &amp; string mismatch</li>
+                <li>Resolve connector heating, cable damage &amp; ACDB/MCCB/ACB trips</li>
+                <li>Handle breakdowns and restore plant safely</li>
+              </ul>
+              <button type="button" class="subcard-link" data-open-task="Corrective Maintenance">Open CM Fault Sheet &rarr;</button>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">05</span>
+                <h4>Technical Inspection &amp; Quality</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Check string Voc/current, AC voltage/current &amp; phase balance</li>
+                <li>Inspect terminations &amp; conduct thermography</li>
+                <li>Test insulation resistance &amp; earthing resistance as per approved procedure</li>
+              </ul>
+              <button type="button" class="subcard-link" data-open-task="Quality Check">Open Quality Check &rarr;</button>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">06</span>
+                <h4>Safety &amp; Compliance</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Enforce PPE, LOTO, work permits &amp; electrical isolation</li>
+                <li>Work-at-height controls &amp; fire safety</li>
+                <li>Incident and near-miss reporting</li>
+              </ul>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">07</span>
+                <h4>Monitoring System &amp; Data Management</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Maintain SCADA/RMS/logger connectivity</li>
+                <li>Troubleshoot communication &amp; verify data accuracy</li>
+                <li>Analyze historical alarms and generation trends</li>
+              </ul>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">08</span>
+                <h4>Spare Parts &amp; Inventory</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Maintain critical spares &amp; monitor minimum stock</li>
+                <li>Track receipts, issue, return and faulty parts</li>
+                <li>Calibrate and track tools and test instruments</li>
+              </ul>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">09</span>
+                <h4>Client &amp; OEM Coordination</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Register complaints; acknowledge &amp; prioritize service requests</li>
+                <li>Coordinate OEM, DISCOM &amp; vendor visits</li>
+                <li>Communicate status and confirm closure with client</li>
+              </ul>
+              <button type="button" class="subcard-link" data-open-task="DISCOM Issue">Log DISCOM / Client Ticket &rarr;</button>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">10</span>
+                <h4>Performance Analysis &amp; Reporting</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Compare actual vs expected generation</li>
+                <li>Analyze PR/CUF, availability, downtime, losses &amp; recurring faults</li>
+                <li>Prepare monthly reports and improvement actions</li>
+              </ul>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">11</span>
+                <h4>Rework &amp; Quality Improvement</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Correct defects attributable to earlier work or maintenance</li>
+                <li>Coordinate with Project Team/vendor</li>
+                <li>Verify corrective action and prevent recurrence</li>
+              </ul>
+              <button type="button" class="subcard-link" data-open-task="Rework">Open Rework Sheet &rarr;</button>
+            </article>
+
+            <article class="solution-subcard">
+              <div class="subcard-head">
+                <span class="subcard-num">12</span>
+                <h4>Annual Asset &amp; Reliability Review</h4>
+              </div>
+              <ul class="subcard-list">
+                <li>Review equipment condition &amp; recurring failures</li>
+                <li>Evaluate warranties and lifecycle risks</li>
+                <li>Update maintenance plan &amp; annual performance review</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- O&M Maintenance Service Sheet Portal -->
+          <div class="solution-subblock maintenance" id="maintenance">
+            <div class="solution-panel-header">
+              <div>
+                <span class="section-tag">O&amp;M Maintenance Portal</span>
+                <h3>Solar Plant Service &amp; Maintenance Sheet</h3>
+                <p>Digital field service sheet for Exalpha Pvt Ltd O&amp;M teams—select Task Type &amp; Fault Type to load dynamic checklists, save site logs, export CSV, or print a client report.</p>
+              </div>
+            </div>
+
+            <div class="service-sheet-card" id="serviceSheetCard">
+              <div class="sheet-topbar">
+                <div>
+                  <h3>Exalpha Solar O&amp;M Service Sheet</h3>
+                  <p>Dynamic Preventive, Corrective, Rework &amp; Quality Audit Portal</p>
+                </div>
+                <div class="sheet-top-actions">
+                  <button type="button" class="btn btn-outline btn-sm" id="btnNewTicket">+ New Ticket</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnExportCsv">Export CSV</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnPrintSheet">Print / PDF</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btnCopySummary">Copy Summary</button>
+                </div>
+              </div>
+
+              <form id="maintenanceForm" novalidate>
+                <!-- Section A: General Details -->
+                <div class="sheet-block">
+                  <div class="sheet-block-title"><span class="block-badge">A</span> General Details</div>
+                  <div class="sheet-grid-3">
+                    <div class="form-group">
+                      <label for="msTicketId">Ticket ID *</label>
+                      <input type="text" id="msTicketId" required placeholder="e.g., EXA-2026-001" />
+                    </div>
+                    <div class="form-group">
+                      <label for="msSiteName">Site Name *</label>
+                      <input type="text" id="msSiteName" required placeholder="Enter solar plant / site name" />
+                    </div>
+                    <div class="form-group">
+                      <label for="msCapacity">Total DC Capacity (kWp)</label>
+                      <input type="number" step="0.01" id="msCapacity" placeholder="e.g., 100" />
+                    </div>
+                    <div class="form-group">
+                      <label for="msInverters">No. of Inverters</label>
+                      <input type="number" id="msInverters" min="0" placeholder="e.g., 2" />
+                    </div>
+                    <div class="form-group">
+                      <label for="msModules">No. of Modules</label>
+                      <input type="number" id="msModules" min="0" placeholder="e.g., 180" />
+                    </div>
+                    <div class="form-group">
+                      <label for="msTechnician">Site Technician / Engineer *</label>
+                      <input type="text" id="msTechnician" required placeholder="e.g., Rishikant Yadav" />
+                    </div>
+                    <div class="form-group">
+                      <label for="msDateTime">Date / Time *</label>
+                      <input type="datetime-local" id="msDateTime" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="msTaskType">Task Type *</label>
+                      <select id="msTaskType" required>
+                        <option value="Corrective Maintenance">Corrective Maintenance</option>
+                        <option value="Preventive Maintenance">Preventive Maintenance</option>
+                        <option value="Rework">Rework</option>
+                        <option value="Quality Check">Quality Check</option>
+                        <option value="DISCOM Issue">DISCOM Issue</option>
+                        <option value="Pre-Monsoon Activity">Pre-Monsoon Activity</option>
+                        <option value="Generation Issue">Generation Issue</option>
+                        <option value="Site Visit">Site Visit</option>
+                      </select>
+                    </div>
+                    <div class="form-group" id="faultTypeWrapper">
+                      <label for="msFaultType">Fault Type *</label>
+                      <select id="msFaultType"></select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Section B: Dynamic Checklist / Fault Items -->
+                <div class="sheet-block">
+                  <div class="sheet-block-header">
+                    <div class="sheet-block-title">
+                      <span class="block-badge">B</span>
+                      <span id="dynamicChecklistTitle">Fault Items: DCDB</span>
+                    </div>
+                    <span class="checklist-count" id="checklistCount">0 items</span>
+                  </div>
+                  <div class="checklist-table-wrap">
+                    <table class="checklist-table">
+                      <thead>
+                        <tr>
+                          <th style="width: 56px;">SN</th>
+                          <th>Check Point / Fault Item</th>
+                          <th style="width: 110px;" id="colRiskHeader" class="hidden">Risk</th>
+                          <th style="width: 160px;">Status</th>
+                          <th>Observation / Remarks</th>
+                        </tr>
+                      </thead>
+                      <tbody id="dynamicChecklistBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Overall Remarks & Submit -->
+                <div class="sheet-footer-row">
+                  <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                    <label for="msRemarks">Action Taken / Overall Site Remarks</label>
+                    <textarea id="msRemarks" rows="2" placeholder="Add work summary, spare parts used, or pending follow-up..."></textarea>
+                  </div>
+                  <div class="sheet-submit-box">
+                    <button type="submit" class="btn btn-primary">Save Service Sheet</button>
+                  </div>
+                </div>
+                <p class="form-feedback" id="maintenanceFeedback" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <!-- Saved Maintenance Logs -->
+            <div class="saved-logs-card">
+              <div class="saved-logs-header">
+                <div>
+                  <h3>Saved Maintenance Records</h3>
+                  <p>Stored locally in your browser for quick review &amp; export</p>
+                </div>
+                <input type="search" id="logSearchInput" class="log-search" placeholder="Search by Site, Ticket or Task..." aria-label="Search maintenance logs" />
               </div>
               <div class="checklist-table-wrap">
-                <table class="checklist-table">
+                <table class="checklist-table logs-table">
                   <thead>
                     <tr>
-                      <th style="width: 56px;">SN</th>
-                      <th>Check Point / Fault Item</th>
-                      <th style="width: 110px;" id="colRiskHeader" class="hidden">Risk</th>
-                      <th style="width: 160px;">Status</th>
-                      <th>Observation / Remarks</th>
+                      <th>Ticket ID</th>
+                      <th>Date</th>
+                      <th>Site Name</th>
+                      <th>Task / Fault Type</th>
+                      <th>Technician</th>
+                      <th>Summary</th>
+                      <th style="width: 120px;">Actions</th>
                     </tr>
                   </thead>
-                  <tbody id="dynamicChecklistBody"></tbody>
+                  <tbody id="savedLogsBody">
+                    <tr><td colspan="7" class="empty-logs">No service sheets saved yet. Fill the form above and click &ldquo;Save Service Sheet&rdquo;.</td></tr>
+                  </tbody>
                 </table>
               </div>
             </div>
-
-            <!-- Overall Remarks & Submit -->
-            <div class="sheet-footer-row">
-              <div class="form-group" style="flex: 1; margin-bottom: 0;">
-                <label for="msRemarks">Action Taken / Overall Site Remarks</label>
-                <textarea id="msRemarks" rows="2" placeholder="Add work summary, spare parts used, or pending follow-up..."></textarea>
-              </div>
-              <div class="sheet-submit-box">
-                <button type="submit" class="btn btn-primary">Save Service Sheet</button>
-              </div>
-            </div>
-            <p class="form-feedback" id="maintenanceFeedback" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-
-        <!-- Saved Maintenance Logs -->
-        <div class="saved-logs-card">
-          <div class="saved-logs-header">
-            <div>
-              <h3>Saved Maintenance Records</h3>
-              <p>Stored locally in your browser for quick review &amp; export</p>
-            </div>
-            <input type="search" id="logSearchInput" class="log-search" placeholder="Search by Site, Ticket or Task..." aria-label="Search maintenance logs" />
           </div>
-          <div class="checklist-table-wrap">
-            <table class="checklist-table logs-table">
-              <thead>
-                <tr>
-                  <th>Ticket ID</th>
-                  <th>Date</th>
-                  <th>Site Name</th>
-                  <th>Task / Fault Type</th>
-                  <th>Technician</th>
-                  <th>Summary</th>
-                  <th style="width: 120px;">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="savedLogsBody">
-                <tr><td colspan="7" class="empty-logs">No service sheets saved yet. Fill the form above and click &ldquo;Save Service Sheet&rdquo;.</td></tr>
-              </tbody>
-            </table>
+
+          <!-- O&M Project Highlight -->
+          <div class="solution-subblock">
+            <div class="solution-panel-header">
+              <div>
+                <span class="section-tag">O&amp;M Track Record</span>
+                <h3>Featured O&amp;M Engagement</h3>
+              </div>
+            </div>
+            <div class="projects-grid">
+              <article class="project-card">
+                <div class="project-thumb thumb-3">
+                  <span class="project-tag">O&amp;M • 2.5 MW</span>
+                </div>
+                <div class="project-body">
+                  <h3>Multi-Site Solar O&amp;M &amp; Recovery</h3>
+                  <p>Comprehensive inverter diagnostics, DC string rectification, and scheduled cleaning across commercial solar installations.</p>
+                  <div class="project-meta">
+                    <span>Impact: +14% generation recovery</span>
+                  </div>
+                </div>
+              </article>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects / Portfolio Section -->
-    <section class="projects section" id="projects">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Featured Projects</span>
-          <h2 class="section-title">Solar Installations Delivering Clean Power</h2>
-          <p class="section-desc">
-            A look at the residential, commercial, and O&amp;M engagements powered by Exalpha Pvt Ltd.
-          </p>
-        </div>
-
-        <div class="filter-bar" role="tablist" aria-label="Project categories">
-          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="filter-btn" data-filter="commercial" role="tab" aria-selected="false">Commercial</button>
-          <button class="filter-btn" data-filter="residential" role="tab" aria-selected="false">Residential</button>
-          <button class="filter-btn" data-filter="om" role="tab" aria-selected="false">O&amp;M</button>
-        </div>
-
-        <div class="projects-grid">
-          <article class="project-card" data-category="commercial">
-            <div class="project-thumb thumb-1">
-              <span class="project-tag">Commercial • 500 kW</span>
-            </div>
-            <div class="project-body">
-              <h3>Industrial Manufacturing Rooftop</h3>
-              <p>Turnkey 500 kW grid-tied solar PV plant engineered on a tin-shed industrial roof with zero-penetration clamps and live portal monitoring.</p>
-              <div class="project-meta">
-                <span>Annual Output: ~7.2 Lakh kWh/year</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="residential">
-            <div class="project-thumb thumb-2">
-              <span class="project-tag">Residential • 10 kW</span>
-            </div>
-            <div class="project-body">
-              <h3>Elevated Home Rooftop Solar</h3>
-              <p>10 kW elevated structure preserving terrace space while powering ACs, appliances, and EV charging with net metering.</p>
-              <div class="project-meta">
-                <span>Savings: ₹1.1 Lakh+ annually</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="om">
-            <div class="project-thumb thumb-3">
-              <span class="project-tag">O&amp;M • 2.5 MW</span>
-            </div>
-            <div class="project-body">
-              <h3>Multi-Site Solar O&amp;M &amp; Recovery</h3>
-              <p>Comprehensive inverter diagnostics, DC string rectification, and scheduled cleaning across commercial solar installations.</p>
-              <div class="project-meta">
-                <span>Impact: +14% generation recovery</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="commercial">
-            <div class="project-thumb thumb-4">
-              <span class="project-tag">Hybrid • 100 kW</span>
-            </div>
-            <div class="project-body">
-              <h3>Institutional Hybrid Solar Plant</h3>
-              <p>100 kW solar + battery storage plant ensuring uninterrupted daytime and evening power for an educational campus.</p>
-              <div class="project-meta">
-                <span>Impact: 70% diesel generator reduction</span>
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -633,9 +918,9 @@
         <ul>
           <li><a href="#about">About Us</a></li>
           <li><a href="#leadership">Leadership</a></li>
-          <li><a href="#services">Solar Solutions</a></li>
-          <li><a href="#maintenance">Maintenance Portal</a></li>
-          <li><a href="#projects">Projects</a></li>
+          <li><a href="#solutions" data-solution-tab="epc">EPC Solutions &amp; Projects</a></li>
+          <li><a href="#solutions" data-solution-tab="om">O&amp;M Solutions &amp; Portal</a></li>
+          <li><a href="#contact">Contact Us</a></li>
         </ul>
       </div>
 

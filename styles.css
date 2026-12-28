@@ -222,6 +222,90 @@ ul {
   color: var(--primary);
 }
 
+/* Solutions Dropdown in Navbar */
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dropdown-caret {
+  font-size: 0.72rem;
+  transition: transform var(--transition);
+}
+
+.nav-dropdown:hover .dropdown-caret,
+.nav-dropdown.open .dropdown-caret {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  min-width: 270px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+  z-index: 1050;
+}
+
+.nav-dropdown::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 16px;
+}
+
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu,
+.nav-dropdown.open .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: background-color var(--transition);
+}
+
+.dropdown-item strong {
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.dropdown-item span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.dropdown-item:hover {
+  background: var(--bg-alt);
+}
+
+.dropdown-item:hover strong {
+  color: var(--primary);
+}
+
 .nav-actions {
   display: flex;
   align-items: center;
@@ -947,13 +1031,215 @@ ul {
   }
 }
 
+/* Unified Solutions (EPC & O&M) Tabs & Sub-Category Cards */
+.solution-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  max-width: 780px;
+  margin: 0 auto 44px;
+}
+
+.solution-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+}
+
+.solution-tab-btn .tab-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(22, 163, 74, 0.12);
+  color: var(--primary);
+}
+
+.solution-tab-btn strong {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.solution-tab-btn small {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.solution-tab-btn:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.solution-tab-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+.solution-tab-btn.active .tab-pill {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.solution-tab-btn.active small {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.solution-panel-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.solution-panel-header h3 {
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.solution-panel-header p {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  max-width: 680px;
+}
+
+.solution-subgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.solution-subcard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.solution-subcard:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.subcard-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.subcard-num {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(22, 163, 74, 0.12);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.subcard-head h4 {
+  font-size: 1.04rem;
+  line-height: 1.3;
+}
+
+.subcard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--text-muted);
+  font-size: 0.89rem;
+  flex: 1;
+}
+
+.subcard-list li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.subcard-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.subcard-link {
+  margin-top: 14px;
+  align-self: flex-start;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+
+.subcard-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.solution-subblock {
+  margin-top: 56px;
+  padding-top: 44px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 960px) {
+  .solution-subgrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .solution-tabs,
+  .solution-subgrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media print {
   .header,
   .hero,
   .about,
   .leadership,
-  .services,
-  .projects,
+  .solution-tabs,
+  .solution-panel-header,
+  .solution-subgrid,
+  #solution-epc,
+  .projects-grid,
   .process,
   .contact,
   .footer,
@@ -964,8 +1250,12 @@ ul {
     display: none !important;
   }
 
+  .solutions,
+  .solution-subblock,
   .maintenance {
     padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
     background: #ffffff !important;
   }
 
@@ -1348,6 +1638,32 @@ ul {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
+  }
+
+  .nav-dropdown {
+    width: 100%;
+  }
+
+  .nav-dropdown::after {
+    display: none;
+  }
+
+  .dropdown-menu {
+    position: static;
+    transform: none;
+    box-shadow: none;
+    margin-top: 8px;
+    min-width: 0;
+    width: 100%;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav-dropdown.open .dropdown-menu {
+    display: block;
+    transform: none;
   }
 
   .nav-cta {

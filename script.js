@@ -30,8 +30,9 @@ document.addEventListener("DOMContentLoaded", () => {
       hamburger.setAttribute("aria-expanded", String(isOpen));
     });
 
-    navMenu.querySelectorAll(".nav-link").forEach((link) => {
+    navMenu.querySelectorAll(".nav-link, .dropdown-item").forEach((link) => {
       link.addEventListener("click", () => {
+        if (link.id === "solutionsNavLink" && window.innerWidth <= 720) return;
         navMenu.classList.remove("open");
         hamburger.setAttribute("aria-expanded", "false");
       });
@@ -799,5 +800,74 @@ document.addEventListener("DOMContentLoaded", () => {
         maintenanceFeedback.className = "form-feedback error";
       }
     });
+  }
+
+  // 10. Unified Solutions Switcher (EPC & O&M) + Navbar Dropdown
+  const solutionTabBtns = document.querySelectorAll(".solution-tab-btn");
+  const epcPanel = document.getElementById("solution-epc");
+  const omPanel = document.getElementById("solution-om");
+  const solutionsDropdown = document.getElementById("solutionsDropdown");
+  const solutionsNavLink = document.getElementById("solutionsNavLink");
+
+  const activateSolutionTab = (tabName, scrollTargetId = null) => {
+    const isOm = tabName === "om";
+    if (epcPanel) epcPanel.classList.toggle("hidden", isOm);
+    if (omPanel) omPanel.classList.toggle("hidden", !isOm);
+
+    solutionTabBtns.forEach((btn) => {
+      const active = btn.dataset.solutionPanel === (isOm ? "om" : "epc");
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+
+    if (scrollTargetId) {
+      const targetEl = document.getElementById(scrollTargetId);
+      if (targetEl) {
+        setTimeout(() => targetEl.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      }
+    }
+  };
+
+  solutionTabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activateSolutionTab(btn.dataset.solutionPanel);
+    });
+  });
+
+  document.querySelectorAll("[data-solution-tab]").forEach((link) => {
+    link.addEventListener("click", () => {
+      activateSolutionTab(link.dataset.solutionTab, "solutions");
+      if (solutionsDropdown) solutionsDropdown.classList.remove("open");
+      if (solutionsNavLink) solutionsNavLink.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  if (solutionsNavLink && solutionsDropdown) {
+    solutionsNavLink.addEventListener("click", (e) => {
+      if (window.innerWidth <= 720) {
+        e.preventDefault();
+        const isOpen = solutionsDropdown.classList.toggle("open");
+        solutionsNavLink.setAttribute("aria-expanded", String(isOpen));
+      }
+    });
+  }
+
+  // Quick-open O&M Service Sheet from O&M sub-category cards
+  document.querySelectorAll("[data-open-task]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const task = btn.dataset.openTask;
+      activateSolutionTab("om", "serviceSheetCard");
+      if (taskTypeSelect && task) {
+        taskTypeSelect.value = task;
+        renderDynamicChecklist();
+      }
+    });
+  });
+
+  // Handle direct hash links (#maintenance or #projects)
+  if (window.location.hash === "#maintenance") {
+    activateSolutionTab("om", "maintenance");
+  } else if (window.location.hash === "#projects") {
+    activateSolutionTab("epc", "projects");
   }
 });
