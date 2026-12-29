@@ -180,33 +180,26 @@ document.addEventListener("DOMContentLoaded", () => {
         message
       });
 
-      if (quoteSubmitBtn) {
-        quoteSubmitBtn.disabled = true;
-        quoteSubmitBtn.textContent = "Submitting Quote...";
-      }
-
-      let submittedToServer = false;
+      // Save to Netlify Forms in the background
       try {
-        const res = await fetch("/", {
+        fetch("/", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: netlifyPayload.toString()
-        });
-        submittedToServer = res.ok;
-      } catch (err) {
-        submittedToServer = false;
-      } finally {
-        if (quoteSubmitBtn) {
-          quoteSubmitBtn.disabled = false;
-          quoteSubmitBtn.textContent = "Submit Solar Quote Request";
-        }
+          body: netlifyPayload.toString(),
+          keepalive: true
+        }).catch(() => {});
+      } catch (err) {}
+
+      // Auto-launch SMS app on mobile devices with pre-filled quote details
+      if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        window.location.href = smsHref;
       }
 
-      if (submittedToServer) {
-        formFeedback.textContent = `Thank you, ${name}! Your ${serviceType} (${subCategory}) quote request has been submitted. You can also send it directly to our phone or email below.`;
-      } else {
-        formFeedback.textContent = `Thank you, ${name}! Your ${serviceType} (${subCategory}) quote is ready. Tap SMS or Email below to send it directly to Exalpha Pvt Ltd.`;
+      if (quoteSubmitBtn) {
+        quoteSubmitBtn.textContent = "Request Free Solar Quote";
       }
+
+      formFeedback.textContent = `Thank you, ${name}! Your ${serviceType} (${subCategory}) quote is ready. Tap SMS or Email below to send it directly to Exalpha Pvt Ltd.`;
       formFeedback.className = "form-feedback success";
 
       if (quoteDirectActions) {
