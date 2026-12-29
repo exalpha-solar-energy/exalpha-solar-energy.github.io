@@ -82,11 +82,20 @@
   <main>
     <!-- Hero Section -->
     <section class="hero section" id="home">
-      <!-- Auto-Changing Solar Background Slideshow (EPC, O&M & Solar Plant) -->
+      <!-- Looping Solar Background Video (EPC, O&M & Solar Plant) -->
       <div class="hero-bg-slider" id="heroBgSlider" aria-hidden="true">
-        <div class="hero-bg-slide active" style="background-image: url('assets/hero-epc.jpg');" data-caption="EPC • Turnkey Solar Installation"></div>
-        <div class="hero-bg-slide" style="background-image: url('assets/hero-om.jpg');" data-caption="O&amp;M • Solar Plant Maintenance"></div>
-        <div class="hero-bg-slide" style="background-image: url('assets/hero-solar-plant.jpg');" data-caption="Utility &amp; Commercial Solar Plants"></div>
+        <video
+          class="hero-bg-video"
+          id="heroBgVideo"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="assets/hero-epc.jpg"
+        >
+          <source src="assets/hero-solar.mp4" type="video/mp4" />
+        </video>
         <div class="hero-bg-overlay"></div>
       </div>
 
@@ -284,6 +293,7 @@
 
           <div class="solution-subgrid">
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="epc-01" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">01</span>
                 <h4>Site Survey &amp; Feasibility</h4>
@@ -296,6 +306,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="epc-02" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">02</span>
                 <h4>Engineering &amp; Design</h4>
@@ -308,6 +319,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="epc-03" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">03</span>
                 <h4>Procurement &amp; Logistics</h4>
@@ -320,6 +332,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="epc-04" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">04</span>
                 <h4>Civil &amp; Structure Work</h4>
@@ -332,6 +345,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="epc-05" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">05</span>
                 <h4>Module Installation</h4>
@@ -344,6 +358,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="epc-06" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">06</span>
                 <h4>Electrical Installation</h4>
@@ -356,6 +371,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="epc-07" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">07</span>
                 <h4>Testing &amp; Commissioning</h4>
@@ -368,6 +384,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="epc-08" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">08</span>
                 <h4>Quality Assurance / QC</h4>
@@ -380,6 +397,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="epc-09" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">09</span>
                 <h4>Safety &amp; HSE</h4>
@@ -392,6 +410,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="epc-10" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">10</span>
                 <h4>Documentation &amp; As-built</h4>
@@ -404,6 +423,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="epc-11" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">11</span>
                 <h4>O&amp;M Handover</h4>
@@ -429,6 +449,7 @@
 
           <div class="solution-subgrid">
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="om-01" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">01</span>
                 <h4>Plant Handover &amp; Initial Audit</h4>
@@ -441,6 +462,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="om-02" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">02</span>
                 <h4>Plant Monitoring &amp; Operation</h4>
@@ -453,6 +475,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="om-03" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">03</span>
                 <h4>Preventive Maintenance (PM)</h4>
@@ -465,6 +488,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="om-04" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">04</span>
                 <h4>Corrective Maintenance (CM)</h4>
@@ -477,6 +501,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="om-05" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">05</span>
                 <h4>Technical Inspection &amp; Quality</h4>
@@ -489,6 +514,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="om-06" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">06</span>
                 <h4>Safety &amp; Compliance</h4>
@@ -501,6 +527,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="om-07" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">07</span>
                 <h4>Monitoring System &amp; Data Management</h4>
@@ -513,6 +540,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="om-08" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">08</span>
                 <h4>Spare Parts &amp; Inventory</h4>
@@ -525,6 +553,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="om-09" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">09</span>
                 <h4>Client &amp; OEM Coordination</h4>
@@ -537,6 +566,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="om-10" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">10</span>
                 <h4>Performance Analysis &amp; Reporting</h4>
@@ -549,6 +579,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="om-11" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">11</span>
                 <h4>Rework &amp; Quality Improvement</h4>
@@ -561,6 +592,7 @@
             </article>
 
             <article class="solution-subcard">
+              <div class="subcard-motion" data-motion="om-12" aria-hidden="true"></div>
               <div class="subcard-head">
                 <span class="subcard-num">12</span>
                 <h4>Annual Asset &amp; Reliability Review</h4>

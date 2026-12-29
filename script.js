@@ -871,43 +871,312 @@ document.addEventListener("DOMContentLoaded", () => {
     activateSolutionTab("epc", "projects");
   }
 
-  // 11. Automatic Hero Background Slideshow (EPC, O&M & Solar Plant)
-  const heroSlides = document.querySelectorAll(".hero-bg-slide");
+  // 11. Looping Hero Background Video Sync (EPC, O&M & Solar Plant)
+  const heroVideo = document.getElementById("heroBgVideo");
   const heroDots = document.querySelectorAll(".hero-dot");
   const heroCaption = document.getElementById("heroSlideCaption");
 
-  if (heroSlides.length > 1) {
-    let currentSlide = 0;
-    let slideTimer = null;
+  const HERO_SCENES = [
+    { start: 0, caption: "EPC • Turnkey Solar Installation" },
+    { start: 4.5, caption: "O&M • Solar Plant Maintenance" },
+    { start: 9.0, caption: "Utility & Commercial Solar Plants" }
+  ];
 
-    const showHeroSlide = (index) => {
-      currentSlide = (index + heroSlides.length) % heroSlides.length;
-      heroSlides.forEach((slide, i) => {
-        slide.classList.toggle("active", i === currentSlide);
-      });
-      heroDots.forEach((dot, i) => {
-        dot.classList.toggle("active", i === currentSlide);
-      });
-      if (heroCaption && heroSlides[currentSlide].dataset.caption) {
-        heroCaption.textContent = heroSlides[currentSlide].dataset.caption;
-      }
-    };
+  const updateHeroSceneUI = (idx) => {
+    heroDots.forEach((dot, i) => dot.classList.toggle("active", i === idx));
+    if (heroCaption && HERO_SCENES[idx]) {
+      heroCaption.textContent = HERO_SCENES[idx].caption;
+    }
+  };
 
-    const startHeroSlideshow = () => {
-      if (slideTimer) clearInterval(slideTimer);
-      slideTimer = setInterval(() => {
-        showHeroSlide(currentSlide + 1);
-      }, 4500);
-    };
+  if (heroVideo) {
+    heroVideo.play().catch(() => {});
+
+    heroVideo.addEventListener("timeupdate", () => {
+      const t = heroVideo.currentTime || 0;
+      const idx = t < 4.5 ? 0 : t < 9.0 ? 1 : 2;
+      updateHeroSceneUI(idx);
+    });
 
     heroDots.forEach((dot) => {
       dot.addEventListener("click", () => {
         const idx = Number(dot.dataset.slide || 0);
-        showHeroSlide(idx);
-        startHeroSlideshow();
+        if (HERO_SCENES[idx]) {
+          heroVideo.currentTime = HERO_SCENES[idx].start + 0.1;
+          heroVideo.play().catch(() => {});
+          updateHeroSceneUI(idx);
+        }
       });
     });
-
-    startHeroSlideshow();
   }
+
+  // 12. Tailored Looping Motion Graphics for All 11 EPC & 12 O&M Sub-Categories
+  const MOTION_SCENES = {
+    "epc-01": {
+      tag: "Site Survey",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="gScan" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#22c55e" stop-opacity="0"/><stop offset="50%" stop-color="#22c55e" stop-opacity="0.45"/><stop offset="100%" stop-color="#22c55e" stop-opacity="0"/></linearGradient></defs>
+        <circle cx="236" cy="28" r="13" fill="#facc15" opacity="0.9" class="m-pulse"/>
+        <path d="M52 94 L115 62 L215 62 L235 94 Z" fill="#163a66" stroke="#38bdf8" stroke-width="1.5"/>
+        <line x1="85" y1="78" x2="225" y2="78" stroke="#38bdf8" stroke-opacity="0.4"/>
+        <line x1="115" y1="62" x2="100" y2="94" stroke="#38bdf8" stroke-opacity="0.4"/>
+        <line x1="165" y1="62" x2="165" y2="94" stroke="#38bdf8" stroke-opacity="0.4"/>
+        <g class="m-scan-x"><rect x="35" y="40" width="28" height="65" fill="url(#gScan)"/><line x1="49" y1="40" x2="49" y2="105" stroke="#4ade80" stroke-width="2"/></g>
+      </svg>`
+    },
+    "epc-02": {
+      tag: "SLD & Design",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="50" width="46" height="32" rx="5" fill="#163a66" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="43" y="70" fill="#e2e8f0" font-size="10" font-weight="700" text-anchor="middle">PV</text>
+        <rect x="112" y="50" width="54" height="32" rx="5" fill="#0f2d52" stroke="#4ade80" stroke-width="1.5"/>
+        <text x="139" y="70" fill="#bbf7d0" font-size="9" font-weight="700" text-anchor="middle">INV</text>
+        <rect x="210" y="50" width="50" height="32" rx="5" fill="#163a66" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="235" y="70" fill="#e2e8f0" font-size="9" font-weight="700" text-anchor="middle">GRID</text>
+        <line x1="66" y1="66" x2="112" y2="66" stroke="#38bdf8" stroke-width="2.5" class="m-flow"/>
+        <line x1="166" y1="66" x2="210" y2="66" stroke="#22c55e" stroke-width="2.5" class="m-flow"/>
+        <path d="M139 82 L139 102 M129 102 L149 102 M133 107 L145 107" stroke="#facc15" stroke-width="1.6"/>
+      </svg>`
+    },
+    "epc-03": {
+      tag: "Logistics",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <line x1="10" y1="96" x2="270" y2="96" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 8" class="m-flow"/>
+        <g class="m-truck">
+          <rect x="0" y="54" width="54" height="28" rx="4" fill="#1e4f8a" stroke="#38bdf8" stroke-width="1.5"/>
+          <line x1="8" y1="62" x2="46" y2="62" stroke="#93c5fd" stroke-width="1.5"/>
+          <line x1="8" y1="70" x2="46" y2="70" stroke="#93c5fd" stroke-width="1.5"/>
+          <path d="M54 62 L72 62 L78 72 L78 82 L54 82 Z" fill="#16a34a" stroke="#bbf7d0" stroke-width="1.3"/>
+          <circle cx="16" cy="86" r="7" fill="#070b12" stroke="#e2e8f0" stroke-width="2"/>
+          <circle cx="64" cy="86" r="7" fill="#070b12" stroke="#e2e8f0" stroke-width="2"/>
+        </g>
+      </svg>`
+    },
+    "epc-04": {
+      tag: "MMS Structure",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="42" y="92" width="32" height="12" rx="2" fill="#475569"/>
+        <rect x="124" y="92" width="32" height="12" rx="2" fill="#475569"/>
+        <rect x="206" y="92" width="32" height="12" rx="2" fill="#475569"/>
+        <line x1="58" y1="92" x2="58" y2="62" stroke="#cbd5e1" stroke-width="4"/>
+        <line x1="140" y1="92" x2="140" y2="54" stroke="#cbd5e1" stroke-width="4"/>
+        <line x1="222" y1="92" x2="222" y2="46" stroke="#cbd5e1" stroke-width="4"/>
+        <line x1="38" y1="66" x2="244" y2="42" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+        <line x1="25" y1="54" x2="255" y2="54" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="6 4" class="m-flow"/>
+        <circle cx="140" cy="54" r="5" fill="#22c55e" class="m-pulse"/>
+      </svg>`
+    },
+    "epc-05": {
+      tag: "PV Modules",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="gShim" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fff" stop-opacity="0.32"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="cMod"><rect x="34" y="42" width="212" height="54" rx="5"/></clipPath></defs>
+        <g clip-path="url(#cMod)">
+          <rect x="34" y="42" width="212" height="54" rx="5" fill="#163a66" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M87 42 V96 M140 42 V96 M193 42 V96 M34 69 H246" stroke="#7dd3fc" stroke-opacity="0.55" stroke-width="1.3"/>
+          <polygon points="0,35 34,35 14,105 -20,105" fill="url(#gShim)" class="m-shimmer"/>
+        </g>
+        <circle cx="87" cy="69" r="3" fill="#4ade80" class="m-pulse"/>
+        <circle cx="193" cy="69" r="3" fill="#4ade80" class="m-pulse"/>
+      </svg>`
+    },
+    "epc-06": {
+      tag: "DC / AC Cabling",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="24" y="48" width="44" height="36" rx="4" fill="#163a66" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="46" y="70" fill="#bae6fd" font-size="9" font-weight="700" text-anchor="middle">DCDB</text>
+        <rect x="116" y="42" width="48" height="48" rx="6" fill="#0f2d52" stroke="#22c55e" stroke-width="2"/>
+        <path d="M138 54 L132 67 H141 L137 79 L148 64 H139 Z" fill="#4ade80" class="m-pulse"/>
+        <rect x="212" y="48" width="44" height="36" rx="4" fill="#163a66" stroke="#22c55e" stroke-width="1.5"/>
+        <text x="234" y="70" fill="#bbf7d0" font-size="9" font-weight="700" text-anchor="middle">ACDB</text>
+        <path d="M68 58 H116 M68 74 H116" stroke="#38bdf8" stroke-width="2.2" class="m-flow"/>
+        <path d="M164 66 H212" stroke="#22c55e" stroke-width="2.6" class="m-flow"/>
+      </svg>`
+    },
+    "epc-07": {
+      tag: "Grid Sync",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <line x1="20" y1="68" x2="260" y2="68" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1"/>
+        <g class="m-wave">
+          <path d="M0 68 Q15 34 30 68 T60 68 T90 68 T120 68 T150 68 T180 68 T210 68 T240 68 T270 68 T300 68 T330 68" fill="none" stroke="#22c55e" stroke-width="2.6"/>
+          <path d="M0 68 Q15 48 30 68 T60 68 T90 68 T120 68 T150 68 T180 68 T210 68 T240 68 T270 68 T300 68 T330 68" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.7"/>
+        </g>
+        <text x="242" y="34" fill="#4ade80" font-size="9.5" font-weight="700" text-anchor="end">50.0 Hz SYNC</text>
+      </svg>`
+    },
+    "epc-08": {
+      tag: "QA / QC Check",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="64" y="40" width="152" height="58" rx="7" fill="#163a66" stroke="#38bdf8" stroke-width="1.5"/>
+        <path d="M84 62 L92 70 L108 54" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" class="m-pulse"/>
+        <line x1="120" y1="58" x2="196" y2="58" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="120" y1="74" x2="178" y2="74" stroke="#7dd3fc" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="64" y1="40" x2="64" y2="98" stroke="#22c55e" stroke-width="2.5" class="m-scan-short"/>
+      </svg>`
+    },
+    "epc-09": {
+      tag: "HSE & LOTO",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="140" cy="64" r="32" fill="none" stroke="#22c55e" stroke-opacity="0.35" stroke-width="2" class="m-pulse"/>
+        <path d="M140 34 L170 46 V68 C170 84 156 96 140 102 C124 96 110 84 110 68 V46 Z" fill="#0f2d52" stroke="#4ade80" stroke-width="2.2"/>
+        <path d="M128 67 L137 76 L154 57" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`
+    },
+    "epc-10": {
+      tag: "As-Built Docs",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="90" y="34" width="100" height="72" rx="6" fill="#0f2d52" stroke="#38bdf8" stroke-width="1.6"/>
+        <line x1="106" y1="52" x2="174" y2="52" stroke="#38bdf8" stroke-width="2.5" class="m-flow-slow"/>
+        <line x1="106" y1="66" x2="162" y2="66" stroke="#93c5fd" stroke-width="2.5" class="m-flow-slow"/>
+        <line x1="106" y1="80" x2="148" y2="80" stroke="#93c5fd" stroke-width="2.5" class="m-flow-slow"/>
+        <circle cx="174" cy="86" r="12" fill="#16a34a" class="m-pulse"/>
+        <path d="M169 86 L173 90 L180 82" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`
+    },
+    "epc-11": {
+      tag: "O&M Handover",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="26" y="48" width="66" height="36" rx="8" fill="#1e4f8a" stroke="#38bdf8" stroke-width="1.6"/>
+        <text x="59" y="70" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">EPC</text>
+        <rect x="188" y="48" width="66" height="36" rx="8" fill="#16a34a" stroke="#86efac" stroke-width="1.6"/>
+        <text x="221" y="70" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">O&amp;M</text>
+        <path d="M96 66 H182" stroke="#4ade80" stroke-width="3" class="m-flow"/>
+        <polygon points="184,66 175,60 175,72" fill="#4ade80"/>
+      </svg>`
+    },
+    "om-01": {
+      tag: "Plant Audit",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="38" y="56" width="128" height="40" rx="4" fill="#163a66" stroke="#38bdf8" stroke-width="1.5"/>
+        <path d="M70 56 V96 M102 56 V96 M134 56 V96 M38 76 H166" stroke="#7dd3fc" stroke-opacity="0.45"/>
+        <g class="m-float">
+          <circle cx="196" cy="64" r="18" fill="#0d2542" stroke="#4ade80" stroke-width="2.5"/>
+          <line x1="209" y1="77" x2="224" y2="92" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M189 64 L194 69 L204 59" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+      </svg>`
+    },
+    "om-02": {
+      tag: "Live Generation",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 94 C60 94, 85 40, 140 36 C195 32, 220 94, 256 94" fill="none" stroke="#22c55e" stroke-width="3" class="m-flow-slow"/>
+        <circle cx="140" cy="36" r="5" fill="#4ade80" class="m-pulse"/>
+        <line x1="24" y1="94" x2="256" y2="94" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
+        <text x="248" y="34" fill="#4ade80" font-size="9.5" font-weight="700" text-anchor="end">PR 84.6%</text>
+      </svg>`
+    },
+    "om-03": {
+      tag: "Module Cleaning",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="34" y="44" width="212" height="52" rx="5" fill="#163a66" stroke="#38bdf8" stroke-width="1.6"/>
+        <path d="M87 44 V96 M140 44 V96 M193 44 V96 M34 70 H246" stroke="#7dd3fc" stroke-opacity="0.45"/>
+        <g class="m-scan-x">
+          <rect x="40" y="38" width="12" height="64" rx="4" fill="#38bdf8"/>
+          <circle cx="36" cy="54" r="2.2" fill="#bae6fd"/>
+          <circle cx="34" cy="70" r="2.2" fill="#4ade80"/>
+          <circle cx="36" cy="86" r="2.2" fill="#bae6fd"/>
+        </g>
+      </svg>`
+    },
+    "om-04": {
+      tag: "Fault Restore",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="44" y="46" width="56" height="44" rx="6" fill="#0f2d52" stroke="#f59e0b" stroke-width="2" class="m-blink"/>
+        <path d="M72 56 L66 68 H74 L70 80 L80 65 H72 Z" fill="#f59e0b"/>
+        <line x1="100" y1="68" x2="180" y2="68" stroke="#22c55e" stroke-width="2.6" class="m-flow"/>
+        <rect x="180" y="46" width="56" height="44" rx="6" fill="#0f2d52" stroke="#22c55e" stroke-width="2"/>
+        <path d="M198 68 L205 75 L220 59" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+      </svg>`
+    },
+    "om-05": {
+      tag: "Thermography",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <defs><radialGradient id="gHot"><stop offset="0%" stop-color="#f97316"/><stop offset="60%" stop-color="#eab308" stop-opacity="0.4"/><stop offset="100%" stop-color="#163a66" stop-opacity="0"/></radialGradient></defs>
+        <rect x="40" y="42" width="200" height="54" rx="5" fill="#163a66" stroke="#38bdf8" stroke-width="1.5"/>
+        <circle cx="164" cy="68" r="18" fill="url(#gHot)" class="m-pulse"/>
+        <g class="m-scan-short">
+          <rect x="52" y="46" width="52" height="46" rx="4" fill="none" stroke="#4ade80" stroke-width="2" stroke-dasharray="6 4"/>
+          <line x1="78" y1="46" x2="78" y2="92" stroke="#4ade80" stroke-opacity="0.6"/>
+        </g>
+      </svg>`
+    },
+    "om-06": {
+      tag: "Safety & LOTO",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="114" y="60" width="52" height="38" rx="6" fill="#163a66" stroke="#4ade80" stroke-width="2"/>
+        <path d="M126 60 V48 A14 14 0 0 1 154 48 V60" fill="none" stroke="#38bdf8" stroke-width="3"/>
+        <circle cx="140" cy="78" r="5" fill="#4ade80" class="m-pulse"/>
+        <circle cx="140" cy="72" r="38" fill="none" stroke="#22c55e" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 6" class="m-spin"/>
+      </svg>`
+    },
+    "om-07": {
+      tag: "SCADA / RMS",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="34" y="54" width="44" height="40" rx="5" fill="#163a66" stroke="#38bdf8" stroke-width="1.6"/>
+        <text x="56" y="78" fill="#bae6fd" font-size="9" font-weight="700" text-anchor="middle">RMS</text>
+        <path d="M98 58 A18 18 0 0 1 98 90" fill="none" stroke="#4ade80" stroke-width="2" class="m-pulse"/>
+        <path d="M110 48 A30 30 0 0 1 110 100" fill="none" stroke="#38bdf8" stroke-width="2" class="m-blink"/>
+        <path d="M168 82 H234 A14 14 0 0 0 232 55 A20 20 0 0 0 194 50 A16 16 0 0 0 168 82 Z" fill="#0f2d52" stroke="#4ade80" stroke-width="1.8"/>
+        <line x1="126" y1="74" x2="164" y2="74" stroke="#4ade80" stroke-width="2" class="m-flow"/>
+      </svg>`
+    },
+    "om-08": {
+      tag: "Spares & Tools",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <g class="m-spin"><circle cx="114" cy="68" r="18" fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="7 5"/><circle cx="114" cy="68" r="7" fill="#0d2542" stroke="#38bdf8" stroke-width="2"/></g>
+        <g class="m-spin-rev"><circle cx="152" cy="54" r="13" fill="none" stroke="#4ade80" stroke-width="4.5" stroke-dasharray="6 4"/><circle cx="152" cy="54" r="5" fill="#0d2542" stroke="#4ade80" stroke-width="2"/></g>
+        <rect x="196" y="52" width="46" height="8" rx="3" fill="#22c55e" class="m-pulse"/>
+        <rect x="196" y="66" width="36" height="8" rx="3" fill="#38bdf8"/>
+        <rect x="196" y="80" width="42" height="8" rx="3" fill="#4ade80"/>
+      </svg>`
+    },
+    "om-09": {
+      tag: "Client & OEM",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="52" cy="68" r="18" fill="#163a66" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="52" y="71" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">CLIENT</text>
+        <circle cx="140" cy="68" r="20" fill="#16a34a" stroke="#bbf7d0" stroke-width="2" class="m-pulse"/>
+        <text x="140" y="71" fill="#fff" font-size="8.5" font-weight="800" text-anchor="middle">EXA</text>
+        <circle cx="228" cy="68" r="18" fill="#163a66" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="228" y="71" fill="#fff" font-size="8.5" font-weight="700" text-anchor="middle">OEM</text>
+        <line x1="70" y1="68" x2="120" y2="68" stroke="#4ade80" stroke-width="2.4" class="m-flow"/>
+        <line x1="160" y1="68" x2="210" y2="68" stroke="#38bdf8" stroke-width="2.4" class="m-flow"/>
+      </svg>`
+    },
+    "om-10": {
+      tag: "PR / CUF Report",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="52" y="62" width="22" height="36" rx="3" fill="#38bdf8" class="m-bar"/>
+        <rect x="92" y="50" width="22" height="48" rx="3" fill="#22c55e" class="m-bar" style="animation-delay:0.3s"/>
+        <rect x="132" y="40" width="22" height="58" rx="3" fill="#38bdf8" class="m-bar" style="animation-delay:0.6s"/>
+        <rect x="172" y="34" width="22" height="64" rx="3" fill="#4ade80" class="m-bar" style="animation-delay:0.9s"/>
+        <rect x="212" y="46" width="22" height="52" rx="3" fill="#22c55e" class="m-bar" style="animation-delay:1.2s"/>
+        <line x1="36" y1="98" x2="248" y2="98" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1.5"/>
+      </svg>`
+    },
+    "om-11": {
+      tag: "Quality Loop",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <g class="m-spin">
+          <circle cx="140" cy="66" r="28" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="55 24"/>
+          <circle cx="140" cy="66" r="20" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="36 22"/>
+        </g>
+        <path d="M132 66 L138 72 L150 59" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+      </svg>`
+    },
+    "om-12": {
+      tag: "Asset Reliability",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="140" cy="68" r="26" fill="none" stroke="#1e3a5f" stroke-width="7"/>
+        <circle cx="140" cy="68" r="26" fill="none" stroke="#22c55e" stroke-width="7" stroke-linecap="round" transform="rotate(-90 140 68)" class="m-gauge"/>
+        <text x="140" y="72" fill="#e2e8f0" font-size="11" font-weight="800" text-anchor="middle">99.8%</text>
+      </svg>`
+    }
+  };
+
+  document.querySelectorAll(".subcard-motion[data-motion]").forEach((box) => {
+    const key = box.dataset.motion;
+    const scene = MOTION_SCENES[key];
+    if (!scene) return;
+    box.innerHTML = `<span class="motion-badge"><span class="motion-badge-dot"></span>${scene.tag}</span>${scene.svg}`;
+  });
 });
