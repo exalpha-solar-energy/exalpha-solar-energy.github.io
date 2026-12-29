@@ -162,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
         `Email: ${email || "Not provided"}`,
         `Service: ${serviceType}`,
         `Sub-Category: ${subCategory}`,
-        `Details: ${message}`
+        `Electricity Bill: ${message}`
       ].join("\n");
 
       const encodedBody = encodeURIComponent(quoteSummary);
