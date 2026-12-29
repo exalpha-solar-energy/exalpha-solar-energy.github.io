@@ -27,25 +27,6 @@
   --transition: 0.25s ease;
 }
 
-[data-theme="dark"] {
-  --bg: #070b12;
-  --bg-alt: #0c1626;
-  --surface: #101f35;
-  --solar-cell: #0d2542;
-  --solar-cell-mid: #163a66;
-  --solar-cell-bright: #2563eb;
-  --carbon-black: #05080d;
-  --text: #f8fafc;
-  --text-muted: #9fb2c9;
-  --border: #1e3554;
-  --primary: #22c55e;
-  --primary-hover: #4ade80;
-  --accent: #38bdf8;
-  --solar-gold: #fbbf24;
-  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.55);
-}
-
 /* Base Reset */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -175,10 +156,6 @@ ul {
   transition: background-color var(--transition);
 }
 
-[data-theme="dark"] .header {
-  background: linear-gradient(90deg, rgba(5, 8, 13, 0.97) 0%, rgba(11, 28, 51, 0.96) 100%);
-}
-
 .nav-container {
   display: flex;
   align-items: center;
@@ -229,17 +206,6 @@ ul {
 
 .nav-link:hover,
 .nav-link.active {
-  color: #4ade80;
-}
-
-.header .theme-toggle {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-}
-
-.header .theme-toggle:hover {
-  border-color: #4ade80;
   color: #4ade80;
 }
 
@@ -335,30 +301,6 @@ ul {
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-.theme-toggle {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all var(--transition);
-}
-
-.theme-toggle:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-}
-
-[data-theme="light"] .sun-icon,
-[data-theme="dark"] .moon-icon {
-  display: none;
 }
 
 .hamburger {
@@ -802,28 +744,13 @@ ul {
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.4);
 }
 
-[data-theme="dark"] .leadership-card {
-  background: #0f1e33;
-  color: #f8fafc;
-  border-color: rgba(74, 222, 128, 0.3);
-}
-
 .leadership-card .ceo-quote {
   color: #334155;
-}
-
-[data-theme="dark"] .leadership-card .ceo-quote {
-  color: #cbd5e1;
 }
 
 .leadership-card .btn-outline {
   border-color: #cbd5e1;
   color: #0d2542;
-}
-
-[data-theme="dark"] .leadership-card .btn-outline {
-  border-color: #2b456b;
-  color: #f8fafc;
 }
 
 .ceo-photo-wrap {
@@ -1092,10 +1019,6 @@ ul {
   font-weight: 800;
   font-size: 0.85rem;
   letter-spacing: 0.03em;
-}
-
-[data-theme="dark"] .checklist-group-row td {
-  color: var(--primary);
 }
 
 .checklist-table select,

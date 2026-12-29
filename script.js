@@ -5,23 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // 2. Dark / Light Theme Toggle with localStorage persistence
-  const root = document.documentElement;
-  const themeToggle = document.getElementById("themeToggle");
-  const savedTheme = localStorage.getItem("exalpha-theme");
-  if (savedTheme === "dark" || savedTheme === "light") {
-    root.setAttribute("data-theme", savedTheme);
-  }
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      localStorage.setItem("exalpha-theme", next);
-    });
-  }
-
-  // 3. Mobile Hamburger Menu
+  // 2. Mobile Hamburger Menu
   const hamburger = document.getElementById("hamburger");
   const navMenu = document.getElementById("navMenu");
   if (hamburger && navMenu) {
