@@ -128,22 +128,33 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 7. Contact Form Validation & Submission Feedback
+  // 7. Contact Form Validation, Netlify Forms Submission & Direct SMS/Email Alerts
   const contactForm = document.getElementById("contactForm");
   const formFeedback = document.getElementById("formFeedback");
+  const quoteSubmitBtn = document.getElementById("quoteSubmitBtn");
+  const quoteDirectActions = document.getElementById("quoteDirectActions");
 
   if (contactForm && formFeedback) {
-    contactForm.addEventListener("submit", (e) => {
+    contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("name").value.trim();
       const phone = document.getElementById("phone").value.trim();
       const email = document.getElementById("email").value.trim();
       const message = document.getElementById("message").value.trim();
+      const serviceChecked = contactForm.querySelector('input[name="serviceType"]:checked');
+      const subCatChecked = contactForm.querySelector('input[name="subCategory"]:checked');
+      const serviceType = serviceChecked ? serviceChecked.value : "";
+      const subCategory = subCatChecked ? subCatChecked.value : "";
       const phoneDigits = phone.replace(/\D/g, "");
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-      if (!name || !phone || !message) {
-        formFeedback.textContent = "Please fill in all required fields (*).";
+      if (quoteDirectActions) {
+        quoteDirectActions.innerHTML = "";
+        quoteDirectActions.classList.add("hidden");
+      }
+
+      if (!name || !phone || !serviceType || !subCategory || !message) {
+        formFeedback.textContent = "Please fill in all required fields (*) and select Service & Sub-Category.";
         formFeedback.className = "form-feedback error";
         return;
       }
@@ -160,8 +171,68 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      formFeedback.textContent = `Thank you, ${name}! Exalpha Pvt Ltd will contact you shortly on ${phone}. You can also call us directly at +91 94736 04149.`;
+      const quoteSummary = [
+        "New Solar Quote Request - Exalpha Pvt Ltd",
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Email: ${email || "Not provided"}`,
+        `Service: ${serviceType}`,
+        `Sub-Category: ${subCategory}`,
+        `Details: ${message}`
+      ].join("\n");
+
+      const encodedBody = encodeURIComponent(quoteSummary);
+      const encodedSubject = encodeURIComponent(`New Solar Quote: ${serviceType} - ${subCategory} (${name})`);
+      const smsHref = `sms:+919473604149?body=${encodedBody}`;
+      const mailHref = `mailto:exalpha9473@gmail.com?subject=${encodedSubject}&body=${encodedBody}`;
+
+      const netlifyPayload = new URLSearchParams({
+        "form-name": "solar-quote",
+        name,
+        phone,
+        email: email || "Not provided",
+        serviceType,
+        subCategory,
+        message
+      });
+
+      if (quoteSubmitBtn) {
+        quoteSubmitBtn.disabled = true;
+        quoteSubmitBtn.textContent = "Submitting Quote...";
+      }
+
+      let submittedToServer = false;
+      try {
+        const res = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: netlifyPayload.toString()
+        });
+        submittedToServer = res.ok;
+      } catch (err) {
+        submittedToServer = false;
+      } finally {
+        if (quoteSubmitBtn) {
+          quoteSubmitBtn.disabled = false;
+          quoteSubmitBtn.textContent = "Submit Solar Quote Request";
+        }
+      }
+
+      if (submittedToServer) {
+        formFeedback.textContent = `Thank you, ${name}! Your ${serviceType} (${subCategory}) quote request has been submitted. You can also send it directly to our phone or email below.`;
+      } else {
+        formFeedback.textContent = `Thank you, ${name}! Your ${serviceType} (${subCategory}) quote is ready. Tap SMS or Email below to send it directly to Exalpha Pvt Ltd.`;
+      }
       formFeedback.className = "form-feedback success";
+
+      if (quoteDirectActions) {
+        quoteDirectActions.innerHTML = `
+          <a href="${smsHref}" class="quote-wa-btn">Send via SMS (+91 94736 04149)</a>
+          <a href="${mailHref}" class="quote-sms-btn">Send via Email (exalpha9473@gmail.com)</a>
+        `;
+        quoteDirectActions.classList.remove("hidden");
+      }
+
       contactForm.reset();
     });
   }

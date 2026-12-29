@@ -675,7 +675,8 @@
           </div>
         </div>
 
-        <form class="contact-form" id="contactForm" novalidate>
+        <form class="contact-form" id="contactForm" name="solar-quote" method="POST" data-netlify="true" novalidate>
+          <input type="hidden" name="form-name" value="solar-quote" />
           <div class="form-row">
             <div class="form-group">
               <label for="name">Full Name *</label>
@@ -687,20 +688,50 @@
             </div>
           </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="email">Email Address</label>
-              <input type="email" id="email" name="email" placeholder="you@example.com" />
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" />
+          </div>
+
+          <div class="form-group requirement-box">
+            <span class="req-title">Solar Requirement *</span>
+
+            <div class="req-block">
+              <span class="req-subtitle">1. Select Service</span>
+              <div class="req-radio-grid">
+                <label class="req-option">
+                  <input type="radio" name="serviceType" value="EPC Services" checked />
+                  <span class="req-option-card">
+                    <strong>EPC Services</strong>
+                    <small>New Solar Plant Installation</small>
+                  </span>
+                </label>
+                <label class="req-option">
+                  <input type="radio" name="serviceType" value="O&M Services" />
+                  <span class="req-option-card">
+                    <strong>O&amp;M Services</strong>
+                    <small>Operations &amp; Maintenance</small>
+                  </span>
+                </label>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="service">Solar Requirement</label>
-              <select id="service" name="service">
-                <option value="Residential Rooftop Solar">Residential Rooftop Solar</option>
-                <option value="Commercial / Industrial Solar">Commercial / Industrial Solar</option>
-                <option value="Solar PV O&M Services">Solar PV O&amp;M Services</option>
-                <option value="Hybrid / Battery Storage">Hybrid / Battery Storage</option>
-                <option value="Ground-Mounted Plant">Ground-Mounted Solar Plant</option>
-              </select>
+
+            <div class="req-block">
+              <span class="req-subtitle">2. Select Sub-Category</span>
+              <div class="req-sub-grid">
+                <label class="req-option">
+                  <input type="radio" name="subCategory" value="Residential" checked />
+                  <span class="req-sub-card">Residential</span>
+                </label>
+                <label class="req-option">
+                  <input type="radio" name="subCategory" value="Commercial / Industrial" />
+                  <span class="req-sub-card">Commercial / Industrial</span>
+                </label>
+                <label class="req-option">
+                  <input type="radio" name="subCategory" value="Ground Mount" />
+                  <span class="req-sub-card">Ground Mount</span>
+                </label>
+              </div>
             </div>
           </div>
 
@@ -709,8 +740,9 @@
             <textarea id="message" name="message" rows="4" placeholder="Share your location, approx. kW requirement or monthly electricity bill..." required></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-full">Request Free Solar Quote</button>
+          <button type="submit" class="btn btn-primary btn-full" id="quoteSubmitBtn">Request Free Solar Quote</button>
           <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          <div class="quote-direct-actions hidden" id="quoteDirectActions"></div>
         </form>
       </div>
     </section>
