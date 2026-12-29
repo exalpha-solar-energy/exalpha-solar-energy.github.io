@@ -166,46 +166,23 @@ document.addEventListener("DOMContentLoaded", () => {
       ].join("\n");
 
       const encodedBody = encodeURIComponent(quoteSummary);
-      const encodedSubject = encodeURIComponent(`New Solar Quote: ${serviceType} - ${subCategory} (${name})`);
-      const smsHref = `sms:+919473604149?body=${encodedBody}`;
-      const mailHref = `mailto:exalpha9473@gmail.com?subject=${encodedSubject}&body=${encodedBody}`;
+      const WHATSAPP_BASE_URL = "https://wa.me/919473604149";
+      const whatsappHref = `${WHATSAPP_BASE_URL}?text=${encodedBody}`;
 
-      const netlifyPayload = new URLSearchParams({
-        "form-name": "solar-quote",
-        name,
-        phone,
-        email: email || "Not provided",
-        serviceType,
-        subCategory,
-        message
-      });
-
-      // Save to Netlify Forms in the background
-      try {
-        fetch("/", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: netlifyPayload.toString(),
-          keepalive: true
-        }).catch(() => {});
-      } catch (err) {}
-
-      // Auto-launch SMS app on mobile devices with pre-filled quote details
-      if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-        window.location.href = smsHref;
+      if (whatsappHref) {
+        window.open(whatsappHref, "_blank", "noopener,noreferrer");
       }
 
       if (quoteSubmitBtn) {
         quoteSubmitBtn.textContent = "Request Free Solar Quote";
       }
 
-      formFeedback.textContent = `Thank you, ${name}! Your ${serviceType} (${subCategory}) quote is ready. Tap SMS or Email below to send it directly to Exalpha Pvt Ltd.`;
+      formFeedback.textContent = `Thank you, ${name}! Your ${serviceType} (${subCategory}) quote is ready on WhatsApp — tap Send to submit.`;
       formFeedback.className = "form-feedback success";
 
-      if (quoteDirectActions) {
+      if (quoteDirectActions && whatsappHref) {
         quoteDirectActions.innerHTML = `
-          <a href="${smsHref}" class="quote-wa-btn">Send via SMS (+91 94736 04149)</a>
-          <a href="${mailHref}" class="quote-sms-btn">Send via Email (exalpha9473@gmail.com)</a>
+          <a href="${whatsappHref}" target="_blank" rel="noopener noreferrer" class="quote-wa-btn">Send on WhatsApp (+91 94736 04149)</a>
         `;
         quoteDirectActions.classList.remove("hidden");
       }
