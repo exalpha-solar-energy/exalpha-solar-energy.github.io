@@ -1195,6 +1195,144 @@ document.addEventListener("DOMContentLoaded", () => {
         <circle cx="140" cy="68" r="26" fill="none" stroke="#22c55e" stroke-width="7" stroke-linecap="round" transform="rotate(-90 140 68)" class="m-gauge"/>
         <text x="140" y="72" fill="#e2e8f0" font-size="11" font-weight="800" text-anchor="middle">99.8%</text>
       </svg>`
+    },
+    "why-01": {
+      tag: "EPC + O&M Sync",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="72" cy="68" r="20" fill="#163a66" stroke="#38bdf8" stroke-width="2"/>
+        <text x="72" y="72" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">EPC</text>
+        <circle cx="208" cy="68" r="20" fill="#15803d" stroke="#4ade80" stroke-width="2" class="m-pulse"/>
+        <text x="208" y="72" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">O&amp;M</text>
+        <line x1="94" y1="68" x2="186" y2="68" stroke="#4ade80" stroke-width="2.6" class="m-flow"/>
+        <circle cx="140" cy="68" r="8" fill="#0d2542" stroke="#38bdf8" stroke-width="2" class="m-spin"/>
+      </svg>`
+    },
+    "why-02": {
+      tag: "Tier-1 ALMM / BIS",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="44" y="42" width="110" height="58" rx="5" fill="#0f2d52" stroke="#38bdf8" stroke-width="1.8"/>
+        <line x1="80" y1="42" x2="80" y2="100" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.2"/>
+        <line x1="118" y1="42" x2="118" y2="100" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.2"/>
+        <line x1="44" y1="71" x2="154" y2="71" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.2"/>
+        <path d="M206 38 L234 48 V70 C234 86 220 96 206 102 C192 96 178 86 178 70 V48 Z" fill="#15803d" stroke="#4ade80" stroke-width="2" class="m-pulse"/>
+        <path d="M196 68 L203 75 L218 58" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+      </svg>`
+    },
+    "why-03": {
+      tag: "Zero-Incident HSE",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="114" y="60" width="52" height="38" rx="6" fill="#163a66" stroke="#4ade80" stroke-width="2"/>
+        <path d="M126 60 V48 A14 14 0 0 1 154 48 V60" fill="none" stroke="#38bdf8" stroke-width="3"/>
+        <circle cx="140" cy="78" r="5" fill="#4ade80" class="m-pulse"/>
+        <circle cx="140" cy="72" r="38" fill="none" stroke="#22c55e" stroke-opacity="0.32" stroke-width="1.6" stroke-dasharray="6 6" class="m-spin"/>
+      </svg>`
+    },
+    "why-04": {
+      tag: "SCADA &amp; PR Live",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="50" y="64" width="22" height="34" rx="3" fill="#38bdf8" class="m-bar"/>
+        <rect x="86" y="50" width="22" height="48" rx="3" fill="#22c55e" class="m-bar" style="animation-delay:0.25s"/>
+        <rect x="122" y="40" width="22" height="58" rx="3" fill="#38bdf8" class="m-bar" style="animation-delay:0.5s"/>
+        <rect x="158" y="34" width="22" height="64" rx="3" fill="#4ade80" class="m-bar" style="animation-delay:0.75s"/>
+        <polyline points="196,76 210,56 224,66 242,40" fill="none" stroke="#4ade80" stroke-width="2.5" class="m-pulse"/>
+        <line x1="36" y1="98" x2="248" y2="98" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1.5"/>
+      </svg>`
+    },
+    "sec-01": {
+      tag: "Residential",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="222" cy="36" r="14" fill="#fbbf24" class="m-pulse"/>
+        <polygon points="82,66 140,34 198,66" fill="#163a66" stroke="#38bdf8" stroke-width="2"/>
+        <rect x="96" y="66" width="88" height="34" rx="3" fill="#0f2d52" stroke="#4ade80" stroke-width="1.8"/>
+        <rect x="128" y="76" width="24" height="24" rx="2" fill="#22c55e" fill-opacity="0.45"/>
+        <line x1="208" y1="42" x2="168" y2="54" stroke="#4ade80" stroke-width="2" class="m-flow"/>
+      </svg>`
+    },
+    "sec-02": {
+      tag: "Industrial EPC",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="46,66 140,42 234,66" fill="#163a66" stroke="#38bdf8" stroke-width="2"/>
+        <rect x="56" y="66" width="168" height="34" fill="#0f2d52" stroke="#4ade80" stroke-width="1.8"/>
+        <rect x="76" y="74" width="26" height="16" rx="2" fill="#38bdf8" fill-opacity="0.55" class="m-blink"/>
+        <rect x="126" y="74" width="26" height="16" rx="2" fill="#4ade80" fill-opacity="0.7" class="m-pulse"/>
+        <rect x="176" y="74" width="26" height="16" rx="2" fill="#38bdf8" fill-opacity="0.55"/>
+      </svg>`
+    },
+    "sec-03": {
+      tag: "Agro &amp; Cold Chain",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="44" y="46" width="76" height="52" rx="6" fill="#0f2d52" stroke="#38bdf8" stroke-width="1.8"/>
+        <g class="m-spin"><circle cx="82" cy="72" r="14" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 4"/></g>
+        <line x1="120" y1="72" x2="168" y2="72" stroke="#4ade80" stroke-width="2.6" class="m-flow"/>
+        <rect x="168" y="46" width="68" height="52" rx="6" fill="#163a66" stroke="#4ade80" stroke-width="1.8" class="m-pulse"/>
+        <text x="202" y="76" fill="#bbf7d0" font-size="10" font-weight="800" text-anchor="middle">SOLAR</text>
+      </svg>`
+    },
+    "sec-04": {
+      tag: "Institutional",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="74" y="52" width="132" height="48" rx="4" fill="#0f2d52" stroke="#38bdf8" stroke-width="1.8"/>
+        <rect x="92" y="38" width="96" height="14" rx="3" fill="#163a66" stroke="#4ade80" stroke-width="1.8" class="m-pulse"/>
+        <rect x="128" y="66" width="24" height="34" fill="#22c55e" fill-opacity="0.45"/>
+        <circle cx="98" cy="72" r="6" fill="#38bdf8" class="m-blink"/>
+        <circle cx="182" cy="72" r="6" fill="#38bdf8" class="m-blink"/>
+      </svg>`
+    },
+    "sec-05": {
+      tag: "Commercial ROI",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="58" y="44" width="44" height="56" rx="4" fill="#163a66" stroke="#38bdf8" stroke-width="1.8"/>
+        <rect x="112" y="32" width="52" height="68" rx="4" fill="#0f2d52" stroke="#4ade80" stroke-width="2"/>
+        <polyline points="178,86 198,66 214,72 238,40" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" class="m-pulse"/>
+        <circle cx="238" cy="40" r="4.5" fill="#4ade80"/>
+      </svg>`
+    },
+    "sec-06": {
+      tag: "Ground Mount",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="36,82 78,60 112,60 70,82" fill="#163a66" stroke="#38bdf8" stroke-width="1.8"/>
+        <polygon points="104,82 146,60 180,60 138,82" fill="#163a66" stroke="#4ade80" stroke-width="1.8" class="m-pulse"/>
+        <polygon points="172,82 214,60 248,60 206,82" fill="#163a66" stroke="#38bdf8" stroke-width="1.8"/>
+        <line x1="28" y1="94" x2="252" y2="94" stroke="#4ade80" stroke-width="2" class="m-flow"/>
+      </svg>`
+    },
+    "proc-01": {
+      tag: "Step 01 • Survey",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="140" cy="66" r="30" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+        <circle cx="140" cy="66" r="18" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-dasharray="6 4" class="m-spin"/>
+        <circle cx="140" cy="66" r="5" fill="#4ade80" class="m-pulse"/>
+        <line x1="94" y1="66" x2="186" y2="66" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2"/>
+      </svg>`
+    },
+    "proc-02": {
+      tag: "Step 02 • Proposal",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="78" y="34" width="124" height="66" rx="6" fill="#0f2d52" stroke="#38bdf8" stroke-width="1.8"/>
+        <rect x="94" y="48" width="54" height="7" rx="3" fill="#4ade80" class="m-pulse"/>
+        <rect x="94" y="62" width="88" height="6" rx="3" fill="#38bdf8" fill-opacity="0.7"/>
+        <rect x="94" y="75" width="72" height="6" rx="3" fill="#38bdf8" fill-opacity="0.5"/>
+        <circle cx="176" cy="52" r="7" fill="#16a34a" class="m-pulse"/>
+      </svg>`
+    },
+    "proc-03": {
+      tag: "Step 03 • Install",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="48" y="44" width="76" height="48" rx="4" fill="#163a66" stroke="#38bdf8" stroke-width="1.8"/>
+        <line x1="124" y1="68" x2="176" y2="68" stroke="#4ade80" stroke-width="2.6" class="m-flow"/>
+        <rect x="176" y="48" width="52" height="40" rx="5" fill="#0f2d52" stroke="#4ade80" stroke-width="2" class="m-pulse"/>
+        <text x="202" y="72" fill="#4ade80" font-size="9" font-weight="800" text-anchor="middle">AC/DC</text>
+      </svg>`
+    },
+    "proc-04": {
+      tag: "Step 04 • Net Meter",
+      svg: `<svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="140" cy="66" r="26" fill="none" stroke="#1e3a5f" stroke-width="6"/>
+        <circle cx="140" cy="66" r="26" fill="none" stroke="#22c55e" stroke-width="6" stroke-linecap="round" transform="rotate(-90 140 66)" class="m-gauge"/>
+        <text x="140" y="70" fill="#e2e8f0" font-size="10" font-weight="800" text-anchor="middle">GRID</text>
+        <line x1="50" y1="66" x2="108" y2="66" stroke="#38bdf8" stroke-width="2.4" class="m-flow"/>
+        <line x1="172" y1="66" x2="230" y2="66" stroke="#4ade80" stroke-width="2.4" class="m-flow"/>
+      </svg>`
     }
   };
 
