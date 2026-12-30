@@ -1395,4 +1395,74 @@ document.addEventListener("DOMContentLoaded", () => {
     ].join("\n");
     careersWaBtn.href = `${CALC_WA_BASE}?text=${encodeURIComponent(careersMsg)}`;
   }
+
+  // 18. Why Exalpha? Unified 3-Tab Switcher + Navbar Dropdown
+  const whyTabBtns = document.querySelectorAll(".why-tab-btn[data-why-panel]");
+  const whyPanels = {
+    engineering: document.getElementById("whyPanelEng"),
+    sectors: document.getElementById("whyPanelSec"),
+    process: document.getElementById("whyPanelProc")
+  };
+  const whyDynamicTitle = document.getElementById("whyDynamicTitle");
+  const whyDynamicDesc = document.getElementById("whyDynamicDesc");
+  const whyDropdown = document.getElementById("whyDropdown");
+  const whyNavLink = document.getElementById("whyNavLink");
+
+  const WHY_META = {
+    engineering: {
+      title: "MNC Engineering, Safety & Lifecycle Care",
+      desc: "Built around dedicated EPC and O&M divisions, strict electrical safety protocols, and transparent performance reporting."
+    },
+    sectors: {
+      title: "Solar Solutions Across Every Sector",
+      desc: "Engineered solar PV plants tailored to load profiles, roof structures, and tariff savings across residential, commercial, industrial, and utility segments."
+    },
+    process: {
+      title: "Go Solar in 4 Simple Steps",
+      desc: "A transparent, milestone-driven process from site survey and custom proposal to clean installation and DISCOM net metering."
+    }
+  };
+
+  const activateWhyTab = (tabKey, shouldScroll = false) => {
+    const key = WHY_META[tabKey] ? tabKey : "engineering";
+    whyTabBtns.forEach((btn) => {
+      const isActive = btn.dataset.whyPanel === key;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+    });
+    Object.entries(whyPanels).forEach(([k, panel]) => {
+      if (panel) panel.classList.toggle("hidden", k !== key);
+    });
+    if (whyDynamicTitle) whyDynamicTitle.textContent = WHY_META[key].title;
+    if (whyDynamicDesc) whyDynamicDesc.textContent = WHY_META[key].desc;
+
+    if (shouldScroll) {
+      const whySec = document.getElementById("why-exalpha");
+      if (whySec) {
+        setTimeout(() => whySec.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      }
+    }
+  };
+
+  whyTabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => activateWhyTab(btn.dataset.whyPanel));
+  });
+
+  document.querySelectorAll("[data-why-tab]").forEach((link) => {
+    link.addEventListener("click", () => {
+      activateWhyTab(link.dataset.whyTab, true);
+      if (whyDropdown) whyDropdown.classList.remove("open");
+      if (whyNavLink) whyNavLink.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  if (whyNavLink && whyDropdown) {
+    whyNavLink.addEventListener("click", (e) => {
+      if (window.innerWidth <= 720) {
+        e.preventDefault();
+        const isOpen = whyDropdown.classList.toggle("open");
+        whyNavLink.setAttribute("aria-expanded", String(isOpen));
+      }
+    });
+  }
 });

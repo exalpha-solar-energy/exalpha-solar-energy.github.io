@@ -2814,3 +2814,40 @@ ul {
     grid-template-columns: 1fr;
   }
 }
+
+/* Why Exalpha? 3-Tab Switcher */
+.why-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.why-tab-btn {
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--secondary);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.why-tab-btn:hover {
+  border-color: var(--primary);
+}
+
+.why-tab-btn.active {
+  background: linear-gradient(135deg, #0d2542 0%, #16a34a 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 10px 24px rgba(13, 37, 66, 0.18);
+}
+
+.why-panel.hidden {
+  display: none;
+}
