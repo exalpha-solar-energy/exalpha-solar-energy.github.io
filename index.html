@@ -5,10 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="description" content="Exalpha Pvt Ltd — Trusted Solar Energy EPC, Rooftop & Commercial Solar Installations, and Solar PV O&M Services." />
+  <meta name="description" content="Exalpha Pvt Ltd — Trusted Solar Energy EPC, Rooftop, Commercial/Industrial & Ground-Mount Solar Installations, and Solar PV O&M Services." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://exalpha-solar-energy.github.io/" />
+  <meta property="og:title" content="Exalpha Pvt Ltd | Clean Solar Energy EPC &amp; O&amp;M Solutions" />
+  <meta property="og:description" content="End-to-end Solar EPC &amp; O&amp;M services for Residential, Commercial, Industrial &amp; Ground-Mount plants. Calculate your solar savings and get a free WhatsApp quote." />
+  <meta property="og:image" content="assets/exalpha-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <title>Exalpha Pvt Ltd | Clean Solar Energy Solutions</title>
   <link rel="icon" type="image/png" href="assets/exalpha-logo.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <script>
     // Automatically redirect HTTP to HTTPS on live domains
     if (
@@ -55,6 +61,8 @@
               </li>
             </ul>
           </li>
+          <li><a href="#calculator" class="nav-link">Calculator</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
@@ -623,8 +631,116 @@
       </div>
     </section>
 
+    <!-- Engineering Standards & Tier-1 Ecosystem Strip -->
+    <section class="standards-band" aria-label="Engineering Standards and Quality Benchmarks">
+      <div class="container">
+        <div class="standards-grid">
+          <div class="standard-pill">
+            <strong>MNRE Aligned</strong>
+            <span>Subsidy &amp; Policy Ready</span>
+          </div>
+          <div class="standard-pill">
+            <strong>IEC &amp; BIS Standards</strong>
+            <span>Tier-1 Mono-PERC / TOPCon</span>
+          </div>
+          <div class="standard-pill">
+            <strong>Zero-Incident HSE</strong>
+            <span>LOTO &amp; Electrical Safety</span>
+          </div>
+          <div class="standard-pill">
+            <strong>DISCOM Liaison</strong>
+            <span>Seamless Net-Metering</span>
+          </div>
+          <div class="standard-pill">
+            <strong>SCADA / RMS Ready</strong>
+            <span>Real-Time PR Tracking</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Solar Savings & ROI Calculator -->
+    <section class="calculator section" id="calculator">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Solar Savings Estimator</span>
+          <h2 class="section-title">Calculate Your Solar Savings &amp; ROI</h2>
+          <p class="section-desc">
+            Enter your average monthly electricity bill to estimate recommended plant capacity, roof/land area, annual savings, and payback period.
+          </p>
+        </div>
+
+        <div class="calc-shell">
+          <div class="calc-controls">
+            <div class="calc-control-block">
+              <span class="calc-label">1. Select Segment</span>
+              <div class="calc-seg-tabs" role="group" aria-label="Solar Segment">
+                <button type="button" class="calc-seg-btn active" data-segment="residential">Residential</button>
+                <button type="button" class="calc-seg-btn" data-segment="commercial">Commercial / Industrial</button>
+                <button type="button" class="calc-seg-btn" data-segment="ground">Ground Mount</button>
+              </div>
+            </div>
+
+            <div class="calc-control-block">
+              <div class="calc-bill-head">
+                <label for="calcBillInput" class="calc-label">2. Monthly Electricity Bill (₹)</label>
+                <div class="calc-bill-input-wrap">
+                  <span>₹</span>
+                  <input type="number" id="calcBillInput" min="1500" max="500000" step="500" value="6000" aria-label="Monthly Electricity Bill in Rupees" />
+                </div>
+              </div>
+              <input type="range" id="calcBillSlider" class="calc-slider" min="1500" max="200000" step="500" value="6000" aria-label="Adjust Monthly Electricity Bill" />
+              <div class="calc-range-scale">
+                <span>₹1,500</span>
+                <span>₹50,000</span>
+                <span>₹1,00,000</span>
+                <span>₹2,00,000+</span>
+              </div>
+            </div>
+
+            <p class="calc-disclaimer">
+              *Indicative engineering estimates based on average Indian solar irradiance (~4 units/kW/day). Exact sizing &amp; subsidy depend on site survey and DISCOM tariff.
+            </p>
+          </div>
+
+          <div class="calc-results">
+            <div class="calc-kpi-grid">
+              <div class="calc-kpi highlight">
+                <span>Recommended Size</span>
+                <strong id="calcKw">6 kW</strong>
+              </div>
+              <div class="calc-kpi">
+                <span>Approx. Area Needed</span>
+                <strong id="calcArea">540 sq.ft</strong>
+              </div>
+              <div class="calc-kpi highlight-green">
+                <span>Est. Annual Savings</span>
+                <strong id="calcAnnualSavings">₹64,800</strong>
+              </div>
+              <div class="calc-kpi">
+                <span>Est. Payback Period</span>
+                <strong id="calcPayback">3.6 Years</strong>
+              </div>
+              <div class="calc-kpi">
+                <span>25-Year Savings</span>
+                <strong id="calcLifetime">₹16.2 Lakh</strong>
+              </div>
+              <div class="calc-kpi">
+                <span>CO₂ Offset / Year</span>
+                <strong id="calcCo2">7.1 Tonnes</strong>
+              </div>
+            </div>
+
+            <div class="calc-cta-row">
+              <a href="https://wa.me/919473604149" target="_blank" rel="noopener noreferrer" id="calcWhatsappBtn" class="btn btn-primary btn-full">Get This Exact Quote on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Process Section -->
-    <section class="process section" id="process">
+    <section class="process section section-alt" id="process">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">How It Works</span>
@@ -651,6 +767,78 @@
             <span class="step-num">4</span>
             <h3>Net Metering &amp; O&amp;M</h3>
             <p>We handle DISCOM grid synchronization and monitor your plant to ensure long-term savings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Frequently Asked Questions</span>
+          <h2 class="section-title">Common Solar EPC &amp; O&amp;M Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>How much electricity bill can I save with solar?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Most residential and commercial solar installations reduce monthly electricity bills by 70% to 90% depending on sanctioned load, daytime consumption, and DISCOM net-metering rules.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Does Exalpha Pvt Ltd handle DISCOM Net-Metering and subsidy documentation?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Our EPC team manages complete technical feasibility, net-metering application, CEIG/safety inspection coordination, and PM Surya Ghar rooftop subsidy documentation end-to-end.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>What warranty do solar panels and inverters carry?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Tier-1 solar PV modules typically carry a 25-year linear performance warranty (10–12 years product warranty), while string inverters carry a 5 to 10-year manufacturer warranty with optional extensions.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How long does solar plant installation and commissioning take?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Residential rooftop systems (3–10 kW) are typically installed in 3–5 working days after material delivery. Commercial, industrial, and ground-mount plants are delivered on a committed milestone schedule.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>What is covered under Exalpha's Solar O&amp;M / AMC contract?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Our O&amp;M scope covers scheduled module cleaning, preventive electrical &amp; earthing checks, thermal/IV diagnostics, inverter breakdown restoration, SCADA/RMS daily monitoring, and monthly PR/CUF generation reports.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>How quickly does your O&amp;M team respond to inverter faults or generation drops?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Our O&amp;M team monitors inverter alarms daily via remote portals, initiates immediate remote diagnostics, and dispatches site engineers quickly to minimize plant downtime and protect generation yield.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -808,11 +996,35 @@
 
     <div class="container footer-bottom">
       <p>&copy; <span id="year"></span> Exalpha Pvt Ltd. All rights reserved.</p>
+      <div class="footer-legal">
+        <button type="button" class="footer-legal-btn" data-legal="privacy">Privacy Policy</button>
+        <span aria-hidden="true">•</span>
+        <button type="button" class="footer-legal-btn" data-legal="terms">Terms of Service</button>
+      </div>
     </div>
   </footer>
 
+  <!-- Floating WhatsApp Quick Chat -->
+  <a href="https://wa.me/919473604149" target="_blank" rel="noopener noreferrer" class="floating-whatsapp" aria-label="Chat with Exalpha Pvt Ltd on WhatsApp" title="Chat on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
   <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
 
-  <script src="script.js?v=3"></script>
+  <!-- Legal Info Modal -->
+  <div class="legal-modal hidden" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="legal-modal-card">
+      <div class="legal-modal-head">
+        <h3 id="legalModalTitle">Privacy Policy</h3>
+        <button type="button" class="legal-modal-close" id="legalModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="legal-modal-body" id="legalModalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js?v=4"></script>
 </body>
 </html>

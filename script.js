@@ -1204,4 +1204,151 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!scene) return;
     box.innerHTML = `<span class="motion-badge"><span class="motion-badge-dot"></span>${scene.tag}</span>${scene.svg}`;
   });
+
+  // 13. Interactive Solar Savings & ROI Calculator
+  const calcSegBtns = document.querySelectorAll(".calc-seg-btn");
+  const calcBillSlider = document.getElementById("calcBillSlider");
+  const calcBillInput = document.getElementById("calcBillInput");
+  const calcKwEl = document.getElementById("calcKw");
+  const calcAreaEl = document.getElementById("calcArea");
+  const calcAnnualEl = document.getElementById("calcAnnualSavings");
+  const calcPaybackEl = document.getElementById("calcPayback");
+  const calcLifetimeEl = document.getElementById("calcLifetime");
+  const calcCo2El = document.getElementById("calcCo2");
+  const calcWhatsappBtn = document.getElementById("calcWhatsappBtn");
+  const CALC_WA_BASE = "https://wa.me/919473604149";
+
+  const CALC_PROFILES = {
+    residential: { label: "Residential", tariff: 7.5, areaPerKw: 90, costPerKw: 54000, unitsPerKwMo: 120 },
+    commercial: { label: "Commercial / Industrial", tariff: 9.5, areaPerKw: 85, costPerKw: 46000, unitsPerKwMo: 125 },
+    ground: { label: "Ground Mount", tariff: 8.5, areaPerKw: 110, costPerKw: 42000, unitsPerKwMo: 130 }
+  };
+
+  let activeSegment = "residential";
+
+  const formatINR = (num) => {
+    if (num >= 10000000) return `₹${(num / 10000000).toFixed(2)} Cr`;
+    if (num >= 100000) return `₹${(num / 100000).toFixed(2)} Lakh`;
+    return `₹${Math.round(num).toLocaleString("en-IN")}`;
+  };
+
+  const updateSolarCalculator = (rawBill) => {
+    const bill = Math.max(1500, Math.min(500000, Number(rawBill) || 6000));
+    const profile = CALC_PROFILES[activeSegment] || CALC_PROFILES.residential;
+    const monthlyUnits = bill / profile.tariff;
+    const kw = Math.max(1, Math.round(monthlyUnits / profile.unitsPerKwMo));
+    const areaSqFt = kw * profile.areaPerKw;
+    const annualUnits = kw * profile.unitsPerKwMo * 12;
+    const annualSavings = annualUnits * profile.tariff * 0.9;
+    const estCost = kw * profile.costPerKw;
+    const paybackYears = Math.max(2.2, Math.min(6.0, estCost / annualSavings));
+    const lifetimeSavings = annualSavings * 25;
+    const co2Tonnes = (annualUnits * 0.82) / 1000;
+
+    if (calcKwEl) calcKwEl.textContent = `${kw} kW`;
+    if (calcAreaEl) calcAreaEl.textContent = `${areaSqFt.toLocaleString("en-IN")} sq.ft`;
+    if (calcAnnualEl) calcAnnualEl.textContent = formatINR(annualSavings);
+    if (calcPaybackEl) calcPaybackEl.textContent = `${paybackYears.toFixed(1)} Years`;
+    if (calcLifetimeEl) calcLifetimeEl.textContent = formatINR(lifetimeSavings);
+    if (calcCo2El) calcCo2El.textContent = `${co2Tonnes.toFixed(1)} Tonnes`;
+
+    if (calcWhatsappBtn) {
+      const waText = [
+        "Solar Calculator Quote Request - Exalpha Pvt Ltd",
+        `Segment: ${profile.label}`,
+        `Electricity Bill: ₹${bill.toLocaleString("en-IN")}/month`,
+        `Estimated Plant Size: ${kw} kW`,
+        `Approx. Area: ${areaSqFt.toLocaleString("en-IN")} sq.ft`,
+        `Est. Annual Savings: ${formatINR(annualSavings)}`
+      ].join("\n");
+      calcWhatsappBtn.href = `${CALC_WA_BASE}?text=${encodeURIComponent(waText)}`;
+    }
+  };
+
+  if (calcBillSlider && calcBillInput) {
+    calcSegBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        calcSegBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeSegment = btn.dataset.segment || "residential";
+        updateSolarCalculator(calcBillInput.value);
+      });
+    });
+
+    calcBillSlider.addEventListener("input", () => {
+      calcBillInput.value = calcBillSlider.value;
+      updateSolarCalculator(calcBillSlider.value);
+    });
+
+    calcBillInput.addEventListener("input", () => {
+      const val = Number(calcBillInput.value) || 1500;
+      calcBillSlider.value = String(Math.min(200000, Math.max(1500, val)));
+      updateSolarCalculator(val);
+    });
+
+    updateSolarCalculator(calcBillInput.value);
+  }
+
+  // 14. FAQ Accordion
+  const faqItems = document.querySelectorAll(".faq-item");
+  faqItems.forEach((item) => {
+    const btn = item.querySelector(".faq-question");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const isOpen = item.classList.contains("open");
+      faqItems.forEach((other) => {
+        other.classList.remove("open");
+        const ob = other.querySelector(".faq-question");
+        if (ob) ob.setAttribute("aria-expanded", "false");
+      });
+      if (!isOpen) {
+        item.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  // 15. Corporate Legal Modal (Privacy Policy & Terms of Service)
+  const legalModal = document.getElementById("legalModal");
+  const legalModalTitle = document.getElementById("legalModalTitle");
+  const legalModalBody = document.getElementById("legalModalBody");
+  const legalModalClose = document.getElementById("legalModalClose");
+
+  const LEGAL_CONTENT = {
+    privacy: {
+      title: "Privacy Policy — Exalpha Pvt Ltd",
+      html: `
+        <p>Exalpha Pvt Ltd respects your privacy. Contact details (name, phone number, email address, and monthly electricity bill) shared via our Solar Quote form or WhatsApp are used strictly to prepare your solar engineering proposal and respond to your enquiry.</p>
+        <p>We do not sell or rent customer contact details to third-party marketers. For data removal or enquiries, contact us at <strong>exalpha9473@gmail.com</strong> or <strong>+91 94736 04149</strong>.</p>
+      `
+    },
+    terms: {
+      title: "Terms of Service — Exalpha Pvt Ltd",
+      html: `
+        <p>Solar generation, savings, roof area, and payback figures shown in the online Solar Savings Calculator are indicative engineering estimates based on standard Indian irradiance assumptions.</p>
+        <p>Final system capacity, commercial pricing, subsidy eligibility, DISCOM net-metering timelines, and O&amp;M SLA terms are confirmed in our formal written technical-commercial proposal after a physical site survey.</p>
+      `
+    }
+  };
+
+  if (legalModal && legalModalTitle && legalModalBody) {
+    document.querySelectorAll(".footer-legal-btn[data-legal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const doc = LEGAL_CONTENT[btn.dataset.legal];
+        if (!doc) return;
+        legalModalTitle.textContent = doc.title;
+        legalModalBody.innerHTML = doc.html;
+        legalModal.classList.remove("hidden");
+      });
+    });
+
+    const closeLegal = () => legalModal.classList.add("hidden");
+    if (legalModalClose) legalModalClose.addEventListener("click", closeLegal);
+    legalModal.addEventListener("click", (e) => {
+      if (e.target === legalModal) closeLegal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !legalModal.classList.contains("hidden")) closeLegal();
+    });
+  }
 });
