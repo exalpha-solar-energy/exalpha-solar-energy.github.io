@@ -1351,4 +1351,48 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.key === "Escape" && !legalModal.classList.contains("hidden")) closeLegal();
     });
   }
+
+  // 16. Subsidy & Commercial Tax Benefits Tab Switcher
+  const benefitTabBtns = document.querySelectorAll(".benefit-tab-btn[data-benefit-tab]");
+  const benefitPanels = {
+    residential: document.getElementById("benefitPanelRes"),
+    commercial: document.getElementById("benefitPanelCom")
+  };
+
+  benefitTabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.benefitTab;
+      benefitTabBtns.forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-selected", String(isActive));
+      });
+      Object.entries(benefitPanels).forEach(([key, panel]) => {
+        if (panel) panel.classList.toggle("hidden", key !== target);
+      });
+    });
+  });
+
+  // 17. Partner With Us & Careers WhatsApp Prefill Links
+  const partnerWaBtn = document.getElementById("partnerWhatsappBtn");
+  if (partnerWaBtn) {
+    const partnerMsg = [
+      "Channel Partner / Vendor Enquiry - Exalpha Pvt Ltd",
+      "Company / Name: ",
+      "City / Region: ",
+      "Category (Distributor / BOS Supplier / Contractor / Sales Partner): "
+    ].join("\n");
+    partnerWaBtn.href = `${CALC_WA_BASE}?text=${encodeURIComponent(partnerMsg)}`;
+  }
+
+  const careersWaBtn = document.getElementById("careersWhatsappBtn");
+  if (careersWaBtn) {
+    const careersMsg = [
+      "Job Application - Exalpha Pvt Ltd",
+      "Name: ",
+      "Role Applied For (EPC Engineer / O&M Technician / Sales): ",
+      "Experience & Location: "
+    ].join("\n");
+    careersWaBtn.href = `${CALC_WA_BASE}?text=${encodeURIComponent(careersMsg)}`;
+  }
 });
