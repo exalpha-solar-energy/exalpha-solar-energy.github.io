@@ -2918,6 +2918,21 @@ ul {
   margin-bottom: 0;
 }
 
+#why-exalpha .process-step {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--solar-cell);
+}
+
+#why-exalpha .process-step h3 {
+  color: var(--secondary);
+}
+
+#why-exalpha .process-step p {
+  color: var(--text-muted);
+}
+
 #why-exalpha .process-step .step-num {
   margin: 0 0 12px 0;
 }
